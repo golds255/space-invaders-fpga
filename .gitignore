@@ -1,0 +1,23 @@
+# Quartus generated folders
+db/
+incremental_db/
+output_files/
+.qsys_edit/
+simulation/
+legacy/
+
+# Quartus generated reports & temporary files
+*.rpt
+*.summary
+*.smsg
+*.pin
+*.jdi
+*.sld
+*.sof
+*.pof
+*.done
+*.qws
+*.bak
+*.qarlog
+c5_pin_model_dump.txt
+VGA_291116.qar
