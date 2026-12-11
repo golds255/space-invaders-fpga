@@ -1,12 +1,187 @@
-module aliens_logic (
+module aliens_logic #(
+    parameter int START_X     = 32,
+    parameter int START_Y     = 48,
+    parameter int STEP_X      = 8,
+    parameter int STEP_Y      = 16,
+    parameter int STEP_PERIOD = 30
+) (
     input logic clk,
     input logic resetN,
-    input logic startOfFrame,  //short pulse every start of frame 30Hz 
-    input logic collision,  // Collision of rockets with alien
-    output logic signed [10:0] topLeftX,  // output the top left corner 
-    output logic signed [10:0] topLeftY  // can be negative , if the object is partliy outside 
+    input logic startOfFrame,  //short pulse every start of frame 30Hz
+    input logic [2:0] cur_row,
+    input logic [3:0] cur_col,
+    input logic [2:0] hit_row,
+    input logic [3:0] hit_col,
+    input logic hit_alien,
+    output logic anim_frame,
+    output logic all_dead,
+    output logic reached_bottom,
+    output logic cell_alive,  // cell data for aliens_draw module
+    output logic [1:0] cell_type,
+    output logic [1:0] cell_color,
+    output logic signed [10:0] topLeftX,  // output the top left corner
+    output logic signed [10:0] topLeftY  // can be negative , if the object is partliy outside
 );
 
+  localparam int SCREEN_WIDTH   = 640;
+  localparam int ROWS           = 5;
+  localparam int COLS           = 11;
+  localparam int CELL_W         = 32;
+  localparam int CELL_H         = 32;
+  localparam int BORDER_MARGIN  = 32;
+  localparam int BOTTOM_LIMIT_Y = 400;
 
+  // Alien colors here
 
+  // ----------------
+
+  typedef enum logic [1:0] {
+    ST_STEP,
+    ST_DROP,
+    ST_END
+  } aliens_sm_t;
+
+  typedef enum logic [1:0] {
+    SQUID   = 2'd0,
+    CRAB    = 2'd1,
+    OCTOPUS = 2'd2
+  } alien_type_t;
+
+  typedef struct packed {
+    logic        is_alive;    // alien_cell_t[4]   -> is_alive
+    alien_type_t alien_type;  // alien_cell_t[3:2] -> alien_type_t
+    logic [1:0]  color_idx;   // alien_cell_t[1:0] -> color idx
+  } alien_cell_t;
+
+  alien_cell_t matrix[ROWS][COLS];
+  aliens_sm_t curr_state;
+
+  logic signed [10:0] x_pos, y_pos;
+  logic [COLS-1:0] col_alive;
+  logic [ROWS-1:0] row_alive;
+  logic hit_right;
+  logic hit_left;
+  logic hit_edge;
+  logic dir_right;
+  logic [7:0] step_count;
+
+  always_ff @(posedge clk or negedge resetN) begin : matrix_memory
+    if (!resetN) begin
+      for (int r = 0; r < ROWS; r++) begin
+        for (int c = 0; c < COLS; c++) begin
+          case (r)  // Populate matrix, currently only one level type
+            0:       matrix[r][c] <= '{is_alive: 1'b1, alien_type: SQUID, color_idx: 2'd0};
+            1, 2:    matrix[r][c] <= '{is_alive: 1'b1, alien_type: CRAB, color_idx: 2'd1};
+            3, 4:    matrix[r][c] <= '{is_alive: 1'b1, alien_type: OCTOPUS, color_idx: 2'd2};
+            default: matrix[r][c] <= '{is_alive: 1'b0, alien_type: SQUID, color_idx: 2'd0};
+          endcase
+        end
+      end
+    end else begin
+      if (hit_alien && (hit_row < ROWS) && (hit_col < COLS)) begin
+        matrix[hit_row][hit_col].is_alive <= 1'b0;  // Hit detection
+      end
+    end
+  end
+
+  always_comb begin : dynamic_bounds
+    int min_col, max_col, max_row;
+    int left_edge_x, right_edge_x, bottom_edge_y;
+
+    col_alive = '0;
+    row_alive = '0;
+    for (int r = 0; r < ROWS; r++) begin
+      for (int c = 0; c < COLS; c++) begin
+        if (matrix[r][c].is_alive) begin
+          col_alive[c] = 1'b1;
+          row_alive[r] = 1'b1;
+        end
+      end
+    end
+
+    all_dead = (row_alive == '0);
+
+    // Last alive from left -> right is max_col
+    max_col  = 0;
+    for (int c = 0; c < COLS; c++) begin
+      if (col_alive[c]) max_col = c;
+    end
+
+    // Last alive from right -> left is min_col
+    min_col = COLS - 1;
+    for (int c = COLS - 1; c >= 0; c--) begin
+      if (col_alive[c]) min_col = c;
+    end
+
+    max_row = 0;
+    for (int r = 0; r < ROWS; r++) begin
+      if (row_alive[r]) max_row = r;
+    end
+
+    // Convert active matrix bounds to screen pixel coordinates
+    left_edge_x    = x_pos + (min_col * CELL_W);
+    right_edge_x   = x_pos + ((max_col + 1) * CELL_W);
+    bottom_edge_y  = y_pos + ((max_row + 1) * CELL_H);
+
+    // Calculate if next step crosses a wall
+    hit_right      = (right_edge_x + STEP_X) > (SCREEN_WIDTH - BORDER_MARGIN);
+    hit_left       = (left_edge_x - STEP_X) < (BORDER_MARGIN);
+    hit_edge       = (dir_right && hit_right) || (!dir_right && hit_left);
+    reached_bottom = !all_dead && (bottom_edge_y >= BOTTOM_LIMIT_Y);
+  end
+
+  always_ff @(posedge clk or negedge resetN) begin : movement_fsm
+    if (!resetN) begin
+      x_pos <= START_X[10:0];
+      y_pos <= START_Y[10:0];
+      dir_right <= 1'b1;
+      anim_frame <= 1'b0;
+      step_count <= 5'b0;
+      curr_state <= ST_STEP;
+    end else if (all_dead || reached_bottom) begin
+      curr_state <= ST_END;
+    end else if (startOfFrame) begin
+      if (step_count < STEP_PERIOD - 1) begin
+        step_count <= step_count + 5'd1;  // Frame Counter
+      end else begin
+        step_count <= 5'd0;
+        anim_frame <= ~anim_frame;
+
+        case (curr_state)
+          ST_STEP: begin
+            if (hit_edge) begin
+              curr_state <= ST_DROP;  // wait at wall, drop on next beat
+            end else begin
+              x_pos <= dir_right ? (x_pos + STEP_X[10:0]) : (x_pos - STEP_X[10:0]);
+            end
+          end
+
+          ST_DROP: begin
+            y_pos <= y_pos + STEP_Y[10:0];
+            dir_right <= ~dir_right;
+            curr_state <= ST_STEP;
+          end
+
+          ST_END: ;  // Frozen until resetN
+
+          default: curr_state <= ST_STEP;
+        endcase
+      end
+    end
+  end
+
+  always_comb begin : draw_lookup
+    topLeftX = x_pos;
+    topLeftY = y_pos;
+
+    if ((cur_row < ROWS) && (cur_col < COLS)) begin
+      cell_alive = matrix[cur_row][cur_col].is_alive;
+      cell_type  = matrix[cur_row][cur_col].alien_type;
+      cell_color = matrix[cur_row][cur_col].color_idx;
+    end else begin
+      cell_alive = 1'd0;
+      cell_type  = 2'd0;
+      cell_color = 2'd0;
+    end
+  end
 endmodule

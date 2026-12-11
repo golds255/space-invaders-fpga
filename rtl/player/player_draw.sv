@@ -19,7 +19,7 @@ module player_draw (
   logic [ADDR_WIDTH-1:0] address;
   logic [7:0] color;
 
-  assign address = (offsetY >> 1) * 16 + (offsetX >> 1);
+  assign address = {offsetY[3:1], offsetX[4:1]};  // Scaling sprite by x2
 
   lpm_rom #(
       .LPM_WIDTH             (8),
@@ -33,9 +33,9 @@ module player_draw (
       .AUTO_CASCADE_BUFFERS  ("ON"),
       .INTENDED_DEVICE_FAMILY("Cyclone V")
   ) rom_inst (
-      .address (address),
-      .inclock (clk),
-      .q   (color)
+      .address(address),
+      .inclock(clk),
+      .q      (color)
   );
 
 
