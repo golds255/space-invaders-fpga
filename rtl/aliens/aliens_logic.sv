@@ -3,7 +3,7 @@ module aliens_logic #(
     parameter int START_Y     = 48,
     parameter int STEP_X      = 8,
     parameter int STEP_Y      = 16,
-    parameter int STEP_PERIOD = 30
+    parameter int STEP_PERIOD = 60
 ) (
     input logic clk,
     input logic resetN,
@@ -30,10 +30,6 @@ module aliens_logic #(
   localparam int CELL_H         = 32;
   localparam int BORDER_MARGIN  = 32;
   localparam int BOTTOM_LIMIT_Y = 400;
-
-  // Alien colors here
-
-  // ----------------
 
   typedef enum logic [1:0] {
     ST_STEP,
@@ -63,7 +59,7 @@ module aliens_logic #(
   logic hit_left;
   logic hit_edge;
   logic dir_right;
-  logic [7:0] step_count;
+  logic [8:0] step_count;
 
   always_ff @(posedge clk or negedge resetN) begin : matrix_memory
     if (!resetN) begin
@@ -136,15 +132,15 @@ module aliens_logic #(
       y_pos <= START_Y[10:0];
       dir_right <= 1'b1;
       anim_frame <= 1'b0;
-      step_count <= 5'b0;
+      step_count <= 9'b0;
       curr_state <= ST_STEP;
     end else if (all_dead || reached_bottom) begin
       curr_state <= ST_END;
     end else if (startOfFrame) begin
       if (step_count < STEP_PERIOD - 1) begin
-        step_count <= step_count + 5'd1;  // Frame Counter
+        step_count <= step_count + 9'd1;  // Frame Counter
       end else begin
-        step_count <= 5'd0;
+        step_count <= 9'd0;
         anim_frame <= ~anim_frame;
 
         case (curr_state)

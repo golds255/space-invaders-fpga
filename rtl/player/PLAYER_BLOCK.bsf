@@ -21,7 +21,7 @@ agreement for further details.
 */
 (header "symbol" (version "1.2"))
 (symbol
-	(rect 16 16 272 208)
+	(rect 16 16 288 208)
 	(text "PLAYER_BLOCK" (rect 5 0 115 20)(font "Intel Clear" (font_size 8)))
 	(text "inst" (rect 8 169 31 188)(font "Intel Clear" ))
 	(port
@@ -81,18 +81,32 @@ agreement for further details.
 		(line (pt 0 144)(pt 16 144))
 	)
 	(port
-		(pt 256 32)
+		(pt 272 32)
 		(output)
 		(text "playerDR" (rect 0 0 64 20)(font "Intel Clear" (font_size 8)))
-		(text "playerDR" (rect 171 27 235 47)(font "Intel Clear" (font_size 8)))
-		(line (pt 256 32)(pt 240 32))
+		(text "playerDR" (rect 187 27 251 47)(font "Intel Clear" (font_size 8)))
+		(line (pt 272 32)(pt 256 32))
 	)
 	(port
-		(pt 256 48)
+		(pt 272 48)
 		(output)
 		(text "playerRGB[7..0]" (rect 0 0 109 20)(font "Intel Clear" (font_size 8)))
-		(text "playerRGB[7..0]" (rect 126 43 235 63)(font "Intel Clear" (font_size 8)))
-		(line (pt 256 48)(pt 240 48)(line_width 3))
+		(text "playerRGB[7..0]" (rect 142 43 251 63)(font "Intel Clear" (font_size 8)))
+		(line (pt 272 48)(pt 256 48)(line_width 3))
+	)
+	(port
+		(pt 272 64)
+		(output)
+		(text "p_topLeftX[10..0]" (rect 0 0 123 20)(font "Intel Clear" (font_size 8)))
+		(text "p_topLeftX[10..0]" (rect 128 59 251 79)(font "Intel Clear" (font_size 8)))
+		(line (pt 272 64)(pt 256 64)(line_width 3))
+	)
+	(port
+		(pt 272 80)
+		(output)
+		(text "p_topLeftY[10..0]" (rect 0 0 123 20)(font "Intel Clear" (font_size 8)))
+		(text "p_topLeftY[10..0]" (rect 128 75 251 95)(font "Intel Clear" (font_size 8)))
+		(line (pt 272 80)(pt 256 80)(line_width 3))
 	)
 	(parameter
 		"border_margin"
@@ -105,7 +119,7 @@ agreement for further details.
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
-		(rectangle (rect 16 16 240 176))
+		(rectangle (rect 16 16 256 176))
 	)
-	(annotation_block (parameter)(rect 272 -64 372 16))
+	(annotation_block (parameter)(rect 288 -64 388 16))
 )

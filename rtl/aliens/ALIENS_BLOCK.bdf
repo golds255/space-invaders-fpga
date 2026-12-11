@@ -20,6 +20,18 @@ authorized distributors.  Please refer to the applicable
 agreement for further details.
 */
 (header "graphic" (version "1.4"))
+(global
+	(rect -168 32 120 72)
+	(parameter)
+	(text "PARAM" (rect 3 -1 58 15)(font "Arial" (font_size 8)))
+	(text "DEFAULT VALUE" (rect 141 0 253 15)(font "Arial" ))
+	(text "step_period" (rect 3 16 82 32)(font "Arial" (font_size 8)))
+	(text " NAME" (rect 108 0 150 15)(font "Arial" ))
+	(text "D\"60\"" (rect 141 16 157 32)(font "Arial" (font_size 8)))
+	(drawing
+		(line (pt 138 40)(pt 138 0))
+	)
+)
 (pin
 	(input)
 	(rect -168 312 0 328)
@@ -104,7 +116,7 @@ agreement for further details.
 	(input)
 	(rect -168 424 0 440)
 	(text "INPUT" (rect 125 0 161 13)(font "Arial" (font_size 6)))
-	(text "hit_alien" (rect 5 0 59 19)(font "Intel Clear" ))
+	(text "hit_alien" (rect 5 0 58 19)(font "Intel Clear" ))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -179,152 +191,6 @@ agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-)
-(symbol
-	(rect 128 288 352 464)
-	(text "aliens_logic" (rect 5 0 84 15)(font "Arial" ))
-	(text "inst" (rect 8 160 31 175)(font "Arial" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 17 15)(font "Arial" ))
-		(text "clk" (rect 21 27 38 42)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "resetN" (rect 0 0 43 15)(font "Arial" ))
-		(text "resetN" (rect 21 43 64 58)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "startOfFrame" (rect 0 0 84 15)(font "Arial" ))
-		(text "startOfFrame" (rect 21 59 105 74)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "cur_row[2..0]" (rect 0 0 82 15)(font "Arial" ))
-		(text "cur_row[2..0]" (rect 21 75 103 90)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80)(line_width 3))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "cur_col[3..0]" (rect 0 0 77 15)(font "Arial" ))
-		(text "cur_col[3..0]" (rect 21 91 98 106)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96)(line_width 3))
-	)
-	(port
-		(pt 0 112)
-		(input)
-		(text "hit_row[2..0]" (rect 0 0 77 15)(font "Arial" ))
-		(text "hit_row[2..0]" (rect 21 107 98 122)(font "Arial" ))
-		(line (pt 0 112)(pt 16 112)(line_width 3))
-	)
-	(port
-		(pt 0 128)
-		(input)
-		(text "hit_col[3..0]" (rect 0 0 73 15)(font "Arial" ))
-		(text "hit_col[3..0]" (rect 21 123 94 138)(font "Arial" ))
-		(line (pt 0 128)(pt 16 128)(line_width 3))
-	)
-	(port
-		(pt 0 144)
-		(input)
-		(text "hit_alien" (rect 0 0 55 15)(font "Arial" ))
-		(text "hit_alien" (rect 21 139 76 154)(font "Arial" ))
-		(line (pt 0 144)(pt 16 144))
-	)
-	(port
-		(pt 224 32)
-		(output)
-		(text "anim_frame" (rect 0 0 79 15)(font "Arial" ))
-		(text "anim_frame" (rect 137 27 216 42)(font "Arial" ))
-		(line (pt 224 32)(pt 208 32))
-	)
-	(port
-		(pt 224 48)
-		(output)
-		(text "all_dead" (rect 0 0 56 15)(font "Arial" ))
-		(text "all_dead" (rect 156 43 212 58)(font "Arial" ))
-		(line (pt 224 48)(pt 208 48))
-	)
-	(port
-		(pt 224 64)
-		(output)
-		(text "reached_bottom" (rect 0 0 106 15)(font "Arial" ))
-		(text "reached_bottom" (rect 114 59 220 74)(font "Arial" ))
-		(line (pt 224 64)(pt 208 64))
-	)
-	(port
-		(pt 224 80)
-		(output)
-		(text "cell_alive" (rect 0 0 60 15)(font "Arial" ))
-		(text "cell_alive" (rect 153 75 213 90)(font "Arial" ))
-		(line (pt 224 80)(pt 208 80))
-	)
-	(port
-		(pt 224 96)
-		(output)
-		(text "cell_type[1..0]" (rect 0 0 87 15)(font "Arial" ))
-		(text "cell_type[1..0]" (rect 130 91 217 106)(font "Arial" ))
-		(line (pt 224 96)(pt 208 96)(line_width 3))
-	)
-	(port
-		(pt 224 112)
-		(output)
-		(text "cell_color[1..0]" (rect 0 0 93 15)(font "Arial" ))
-		(text "cell_color[1..0]" (rect 125 107 218 122)(font "Arial" ))
-		(line (pt 224 112)(pt 208 112)(line_width 3))
-	)
-	(port
-		(pt 224 128)
-		(output)
-		(text "topLeftX[10..0]" (rect 0 0 90 15)(font "Arial" ))
-		(text "topLeftX[10..0]" (rect 127 123 217 138)(font "Arial" ))
-		(line (pt 224 128)(pt 208 128)(line_width 3))
-	)
-	(port
-		(pt 224 144)
-		(output)
-		(text "topLeftY[10..0]" (rect 0 0 90 15)(font "Arial" ))
-		(text "topLeftY[10..0]" (rect 127 139 217 154)(font "Arial" ))
-		(line (pt 224 144)(pt 208 144)(line_width 3))
-	)
-	(parameter
-		"START_X"
-		"32"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"START_Y"
-		"48"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"STEP_X"
-		"8"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"STEP_Y"
-		"16"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"STEP_PERIOD"
-		"30"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 208 160))
-	)
-	(annotation_block (parameter)(rect 128 152 352 272))
 )
 (symbol
 	(rect 1024 288 1248 496)
@@ -527,6 +393,152 @@ agreement for further details.
 		(rectangle (rect 16 16 208 128))
 	)
 	(annotation_block (parameter)(rect 616 240 869 300))
+)
+(symbol
+	(rect 128 288 352 464)
+	(text "aliens_logic" (rect 5 0 84 15)(font "Arial" ))
+	(text "inst" (rect 8 160 31 175)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 17 15)(font "Arial" ))
+		(text "clk" (rect 21 27 38 42)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "resetN" (rect 0 0 43 15)(font "Arial" ))
+		(text "resetN" (rect 21 43 64 58)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "startOfFrame" (rect 0 0 84 15)(font "Arial" ))
+		(text "startOfFrame" (rect 21 59 105 74)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "cur_row[2..0]" (rect 0 0 82 15)(font "Arial" ))
+		(text "cur_row[2..0]" (rect 21 75 103 90)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "cur_col[3..0]" (rect 0 0 77 15)(font "Arial" ))
+		(text "cur_col[3..0]" (rect 21 91 98 106)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 3))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "hit_row[2..0]" (rect 0 0 77 15)(font "Arial" ))
+		(text "hit_row[2..0]" (rect 21 107 98 122)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112)(line_width 3))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "hit_col[3..0]" (rect 0 0 73 15)(font "Arial" ))
+		(text "hit_col[3..0]" (rect 21 123 94 138)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128)(line_width 3))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "hit_alien" (rect 0 0 55 15)(font "Arial" ))
+		(text "hit_alien" (rect 21 139 76 154)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144))
+	)
+	(port
+		(pt 224 32)
+		(output)
+		(text "anim_frame" (rect 0 0 79 15)(font "Arial" ))
+		(text "anim_frame" (rect 137 27 216 42)(font "Arial" ))
+		(line (pt 224 32)(pt 208 32))
+	)
+	(port
+		(pt 224 48)
+		(output)
+		(text "all_dead" (rect 0 0 56 15)(font "Arial" ))
+		(text "all_dead" (rect 156 43 212 58)(font "Arial" ))
+		(line (pt 224 48)(pt 208 48))
+	)
+	(port
+		(pt 224 64)
+		(output)
+		(text "reached_bottom" (rect 0 0 106 15)(font "Arial" ))
+		(text "reached_bottom" (rect 114 59 220 74)(font "Arial" ))
+		(line (pt 224 64)(pt 208 64))
+	)
+	(port
+		(pt 224 80)
+		(output)
+		(text "cell_alive" (rect 0 0 60 15)(font "Arial" ))
+		(text "cell_alive" (rect 153 75 213 90)(font "Arial" ))
+		(line (pt 224 80)(pt 208 80))
+	)
+	(port
+		(pt 224 96)
+		(output)
+		(text "cell_type[1..0]" (rect 0 0 87 15)(font "Arial" ))
+		(text "cell_type[1..0]" (rect 130 91 217 106)(font "Arial" ))
+		(line (pt 224 96)(pt 208 96)(line_width 3))
+	)
+	(port
+		(pt 224 112)
+		(output)
+		(text "cell_color[1..0]" (rect 0 0 93 15)(font "Arial" ))
+		(text "cell_color[1..0]" (rect 125 107 218 122)(font "Arial" ))
+		(line (pt 224 112)(pt 208 112)(line_width 3))
+	)
+	(port
+		(pt 224 128)
+		(output)
+		(text "topLeftX[10..0]" (rect 0 0 90 15)(font "Arial" ))
+		(text "topLeftX[10..0]" (rect 127 123 217 138)(font "Arial" ))
+		(line (pt 224 128)(pt 208 128)(line_width 3))
+	)
+	(port
+		(pt 224 144)
+		(output)
+		(text "topLeftY[10..0]" (rect 0 0 90 15)(font "Arial" ))
+		(text "topLeftY[10..0]" (rect 127 139 217 154)(font "Arial" ))
+		(line (pt 224 144)(pt 208 144)(line_width 3))
+	)
+	(parameter
+		"START_X"
+		"32"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"START_Y"
+		"48"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STEP_X"
+		"16"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STEP_Y"
+		"32"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STEP_PERIOD"
+		"step_period"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 208 160))
+	)
+	(annotation_block (parameter)(rect 128 152 387 272))
 )
 (connector
 	(text "clk" (rect 538 336 555 355)(font "Intel Clear" ))

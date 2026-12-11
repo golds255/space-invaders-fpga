@@ -94,7 +94,13 @@ agreement for further details.
 		(text "reached_bottom" (rect 125 75 243 95)(font "Intel Clear" (font_size 8)))
 		(line (pt 264 80)(pt 248 80))
 	)
+	(parameter
+		"step_period"
+		"60"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
 		(rectangle (rect 16 16 248 144))
 	)
+	(annotation_block (parameter)(rect 280 -64 380 16))
 )

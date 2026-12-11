@@ -158,7 +158,7 @@ agreement for further details.
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"STEP_PERIOD"
-		"30"
+		"60"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing

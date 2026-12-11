@@ -21,7 +21,7 @@ module aliens_draw (
     output logic [7:0] RGBout
 );
 
-  localparam TRANSPARENT_ENCODING = 8'hFF;
+  localparam logic [7:0] TRANSPARENT = 8'hFF;
 
   logic [7:0] squid0_px, squid1_px;
   logic [7:0] crab0_px, crab1_px;
@@ -93,7 +93,7 @@ module aliens_draw (
       3'b011:  rom_px = crab1_px;
       3'b100:  rom_px = octo0_px;
       3'b101:  rom_px = octo1_px;
-      default: rom_px = TRANSPARENT_ENCODING;
+      default: rom_px = TRANSPARENT;
     endcase
   end
 
@@ -116,7 +116,7 @@ module aliens_draw (
       col_d   <= 4'd0;
       hit_row <= 3'd0;
       hit_col <= 4'd0;
-      RGBout  <= TRANSPARENT_ENCODING;
+      RGBout  <= TRANSPARENT;
     end else begin
       // Delaying by 1 clk cycle
       valid_d <= (in_bounds && in_sprite_y && cell_alive);
@@ -129,10 +129,10 @@ module aliens_draw (
       // Pushing delayed output
       hit_row <= row_d;
       hit_col <= col_d;
-      RGBout  <= (valid_d && (rom_px != TRANSPARENT_ENCODING)) ? tint_rgb : TRANSPARENT_ENCODING;
+      RGBout  <= (valid_d && (rom_px != TRANSPARENT)) ? tint_rgb : TRANSPARENT;
     end
   end
 
-  assign drawingRequest = (RGBout != TRANSPARENT_ENCODING);
+  assign drawingRequest = (RGBout != TRANSPARENT);
 
 endmodule

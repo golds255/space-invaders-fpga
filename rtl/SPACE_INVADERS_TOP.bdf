@@ -436,32 +436,6 @@ agreement for further details.
 	)
 )
 (symbol
-	(rect -696 1104 -536 1184)
-	(text "MyConstant" (rect 5 0 80 15)(font "Arial" ))
-	(text "inst2" (rect 8 64 39 79)(font "Arial" ))
-	(port
-		(pt 160 32)
-		(output)
-		(text "value[size-1..0]" (rect 0 0 95 15)(font "Arial" ))
-		(text "value[size-1..0]" (rect 76 27 171 42)(font "Arial" ))
-		(line (pt 160 32)(pt 144 32)(line_width 3))
-	)
-	(parameter
-		"size"
-		"11"
-		""
-		(type "PARAMETER_UNSIGNED_DEC")	)
-	(parameter
-		"MyValue"
-		"270"
-		""
-		(type "PARAMETER_UNSIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 144 64))
-	)
-	(annotation_block (parameter)(rect -904 1104 -722 1161))
-)
-(symbol
 	(rect 1272 856 1464 1016)
 	(text "ALL_HEXSS" (rect 5 0 86 20)(font "Intel Clear" (font_size 8)))
 	(text "inst5" (rect 8 139 39 158)(font "Intel Clear" ))
@@ -557,58 +531,6 @@ agreement for further details.
 		(rectangle (rect 16 16 144 64))
 	)
 	(annotation_block (parameter)(rect 1816 760 1998 817))
-)
-(symbol
-	(rect -896 1336 -680 1448)
-	(text "random" (rect 5 0 55 15)(font "Arial" ))
-	(text "inst14" (rect 8 96 48 115)(font "Intel Clear" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 17 15)(font "Arial" ))
-		(text "clk" (rect 21 27 38 42)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "resetN" (rect 0 0 43 15)(font "Arial" ))
-		(text "resetN" (rect 21 43 64 58)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "rise" (rect 0 0 24 15)(font "Arial" ))
-		(text "rise" (rect 21 59 45 74)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64))
-	)
-	(port
-		(pt 216 32)
-		(output)
-		(text "dout[SIZE_BITS-1..0]" (rect 0 0 133 15)(font "Arial" ))
-		(text "dout[SIZE_BITS-1..0]" (rect 107 27 240 42)(font "Arial" ))
-		(line (pt 216 32)(pt 200 32)(line_width 3))
-	)
-	(parameter
-		"SIZE_BITS"
-		"11"
-		""
-		(type "PARAMETER_UNSIGNED_DEC")	)
-	(parameter
-		"MIN_VAL"
-		"32"
-		""
-		(type "PARAMETER_UNSIGNED_DEC")	)
-	(parameter
-		"MAX_VAL"
-		"400"
-		""
-		(type "PARAMETER_UNSIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 200 96))
-	)
-	(annotation_block (parameter)(rect -896 1240 -713 1316))
 )
 (symbol
 	(rect 1832 -64 2088 80)
@@ -732,95 +654,6 @@ agreement for further details.
 	)
 )
 (symbol
-	(rect -432 1256 -208 1400)
-	(text "bounding_box" (rect 5 0 97 15)(font "Arial" ))
-	(text "inst8" (rect 8 128 39 147)(font "Intel Clear" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 17 15)(font "Arial" ))
-		(text "clk" (rect 21 27 38 42)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "resetN" (rect 0 0 43 15)(font "Arial" ))
-		(text "resetN" (rect 21 43 64 58)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "pixelX[10..0]" (rect 0 0 76 15)(font "Arial" ))
-		(text "pixelX[10..0]" (rect 21 59 97 74)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64)(line_width 3))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "pixelY[10..0]" (rect 0 0 76 15)(font "Arial" ))
-		(text "pixelY[10..0]" (rect 21 75 97 90)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80)(line_width 3))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "topLeftX[10..0]" (rect 0 0 90 15)(font "Arial" ))
-		(text "topLeftX[10..0]" (rect 21 91 111 106)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96)(line_width 3))
-	)
-	(port
-		(pt 0 112)
-		(input)
-		(text "topLeftY[10..0]" (rect 0 0 90 15)(font "Arial" ))
-		(text "topLeftY[10..0]" (rect 21 107 111 122)(font "Arial" ))
-		(line (pt 0 112)(pt 16 112)(line_width 3))
-	)
-	(port
-		(pt 224 32)
-		(output)
-		(text "offsetX[10..0]" (rect 0 0 82 15)(font "Arial" ))
-		(text "offsetX[10..0]" (rect 134 27 216 42)(font "Arial" ))
-		(line (pt 224 32)(pt 208 32)(line_width 3))
-	)
-	(port
-		(pt 224 48)
-		(output)
-		(text "offsetY[10..0]" (rect 0 0 82 15)(font "Arial" ))
-		(text "offsetY[10..0]" (rect 134 43 216 58)(font "Arial" ))
-		(line (pt 224 48)(pt 208 48)(line_width 3))
-	)
-	(port
-		(pt 224 64)
-		(output)
-		(text "drawingRequest" (rect 0 0 107 15)(font "Arial" ))
-		(text "drawingRequest" (rect 113 59 220 74)(font "Arial" ))
-		(line (pt 224 64)(pt 208 64))
-	)
-	(port
-		(pt 224 80)
-		(output)
-		(text "RGBout[7..0]" (rect 0 0 81 15)(font "Arial" ))
-		(text "RGBout[7..0]" (rect 135 75 216 90)(font "Arial" ))
-		(line (pt 224 80)(pt 208 80)(line_width 3))
-	)
-	(parameter
-		"OBJECT_WIDTH_X"
-		"32"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"OBJECT_HEIGHT_Y"
-		"64"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 208 128))
-	)
-	(annotation_block (parameter)(rect -432 1176 -179 1236))
-)
-(symbol
 	(rect -688 -72 -432 152)
 	(text "INPUT_BLOCK" (rect 5 0 106 20)(font "Intel Clear" (font_size 8)))
 	(text "inst9" (rect 8 201 39 220)(font "Intel Clear" ))
@@ -934,159 +767,6 @@ agreement for further details.
 	)
 )
 (symbol
-	(rect -48 56 208 248)
-	(text "PLAYER_BLOCK" (rect 5 0 115 20)(font "Intel Clear" (font_size 8)))
-	(text "inst10" (rect 8 169 48 188)(font "Intel Clear" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "pixelX[10..0]" (rect 0 0 87 20)(font "Intel Clear" (font_size 8)))
-		(text "pixelX[10..0]" (rect 21 27 108 47)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 32)(pt 16 32)(line_width 3))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "pixelY[10..0]" (rect 0 0 87 20)(font "Intel Clear" (font_size 8)))
-		(text "pixelY[10..0]" (rect 21 43 108 63)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 48)(pt 16 48)(line_width 3))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "clk" (rect 0 0 20 20)(font "Intel Clear" (font_size 8)))
-		(text "clk" (rect 21 59 41 79)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 64)(pt 16 64))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "resetN" (rect 0 0 46 20)(font "Intel Clear" (font_size 8)))
-		(text "resetN" (rect 21 75 67 95)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 80)(pt 16 80))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "startOfFrame" (rect 0 0 93 20)(font "Intel Clear" (font_size 8)))
-		(text "startOfFrame" (rect 21 91 114 111)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 96)(pt 16 96))
-	)
-	(port
-		(pt 0 112)
-		(input)
-		(text "key_left" (rect 0 0 56 20)(font "Intel Clear" (font_size 8)))
-		(text "key_left" (rect 21 107 77 127)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 112)(pt 16 112))
-	)
-	(port
-		(pt 0 128)
-		(input)
-		(text "key_right" (rect 0 0 66 20)(font "Intel Clear" (font_size 8)))
-		(text "key_right" (rect 21 123 87 143)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 128)(pt 16 128))
-	)
-	(port
-		(pt 0 144)
-		(input)
-		(text "collision " (rect 0 0 62 20)(font "Intel Clear" (font_size 8)))
-		(text "collision " (rect 21 139 83 159)(font "Intel Clear" (font_size 8)))
-		(line (pt 0 144)(pt 16 144))
-	)
-	(port
-		(pt 256 32)
-		(output)
-		(text "playerDR" (rect 0 0 64 20)(font "Intel Clear" (font_size 8)))
-		(text "playerDR" (rect 171 27 235 47)(font "Intel Clear" (font_size 8)))
-		(line (pt 256 32)(pt 240 32))
-	)
-	(port
-		(pt 256 48)
-		(output)
-		(text "playerRGB[7..0]" (rect 0 0 109 20)(font "Intel Clear" (font_size 8)))
-		(text "playerRGB[7..0]" (rect 126 43 235 63)(font "Intel Clear" (font_size 8)))
-		(line (pt 256 48)(pt 240 48)(line_width 3))
-	)
-	(parameter
-		"border_margin"
-		"32"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"move_speed"
-		"3"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 240 176))
-	)
-	(annotation_block (parameter)(rect -48 -32 184 32))
-)
-(symbol
-	(rect 1216 336 1464 512)
-	(text "video_mux" (rect 5 0 74 15)(font "Arial" ))
-	(text "inst1" (rect 8 160 39 175)(font "Arial" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 17 15)(font "Arial" ))
-		(text "clk" (rect 21 27 38 42)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "resetN" (rect 0 0 43 15)(font "Arial" ))
-		(text "resetN" (rect 21 43 64 58)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "playerDR" (rect 0 0 60 15)(font "Arial" ))
-		(text "playerDR" (rect 21 59 81 74)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "playerRGB[7..0]" (rect 0 0 100 15)(font "Arial" ))
-		(text "playerRGB[7..0]" (rect 21 75 121 90)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80)(line_width 3))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "aliensDR" (rect 0 0 61 15)(font "Arial" ))
-		(text "aliensDR" (rect 21 91 82 106)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96))
-	)
-	(port
-		(pt 0 112)
-		(input)
-		(text "aliensRGB[7..0]" (rect 0 0 101 15)(font "Arial" ))
-		(text "aliensRGB[7..0]" (rect 21 107 122 122)(font "Arial" ))
-		(line (pt 0 112)(pt 16 112)(line_width 3))
-	)
-	(port
-		(pt 0 128)
-		(input)
-		(text "backgroundRGB[7..0]" (rect 0 0 138 15)(font "Arial" ))
-		(text "backgroundRGB[7..0]" (rect 21 123 159 138)(font "Arial" ))
-		(line (pt 0 128)(pt 16 128)(line_width 3))
-	)
-	(port
-		(pt 248 32)
-		(output)
-		(text "RGBOut[7..0]" (rect 0 0 83 15)(font "Arial" ))
-		(text "RGBOut[7..0]" (rect 157 27 227 42)(font "Arial" ))
-		(line (pt 248 32)(pt 232 32)(line_width 3))
-	)
-	(drawing
-		(rectangle (rect 16 16 232 160))
-	)
-)
-(symbol
 	(rect -56 808 184 920)
 	(text "background_draw" (rect 5 0 121 15)(font "Arial" ))
 	(text "inst4" (rect 8 96 39 111)(font "Arial" ))
@@ -1122,7 +802,7 @@ agreement for further details.
 		(pt 240 32)
 		(output)
 		(text "backgroundRGB[7..0]" (rect 0 0 138 15)(font "Arial" ))
-		(text "backgroundRGB[7..0]" (rect 103 27 219 42)(font "Arial" ))
+		(text "backgroundRGB[7..0]" (rect 103 27 241 42)(font "Arial" ))
 		(line (pt 240 32)(pt 224 32)(line_width 3))
 	)
 	(drawing
@@ -1130,24 +810,7 @@ agreement for further details.
 	)
 )
 (symbol
-	(rect -136 552 -104 584)
-	(text "GND" (rect 8 16 33 29)(font "Arial" (font_size 6)))
-	(text "inst12" (rect 3 21 43 40)(font "Intel Clear" )(invisible))
-	(port
-		(pt 16 0)
-		(output)
-		(text "1" (rect 18 0 26 16)(font "Courier New" (bold))(invisible))
-		(text "1" (rect 18 0 26 16)(font "Courier New" (bold))(invisible))
-		(line (pt 16 8)(pt 16 0))
-	)
-	(drawing
-		(line (pt 8 8)(pt 16 16))
-		(line (pt 16 16)(pt 24 8))
-		(line (pt 8 8)(pt 24 8))
-	)
-)
-(symbol
-	(rect -48 424 216 584)
+	(rect -40 424 224 584)
 	(text "ALIENS_BLOCK" (rect 5 0 112 20)(font "Intel Clear" (font_size 8)))
 	(text "inst6" (rect 8 137 39 156)(font "Intel Clear" ))
 	(port
@@ -1220,8 +883,382 @@ agreement for further details.
 		(text "reached_bottom" (rect 125 75 243 95)(font "Intel Clear" (font_size 8)))
 		(line (pt 264 80)(pt 248 80))
 	)
+	(parameter
+		"step_period"
+		"60"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
 		(rectangle (rect 16 16 248 144))
+	)
+	(annotation_block (parameter)(rect -40 368 168 408))
+)
+(symbol
+	(rect -48 56 224 248)
+	(text "PLAYER_BLOCK" (rect 5 0 115 20)(font "Intel Clear" (font_size 8)))
+	(text "inst10" (rect 8 169 48 188)(font "Intel Clear" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "pixelX[10..0]" (rect 0 0 87 20)(font "Intel Clear" (font_size 8)))
+		(text "pixelX[10..0]" (rect 21 27 108 47)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 32)(pt 16 32)(line_width 3))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "pixelY[10..0]" (rect 0 0 87 20)(font "Intel Clear" (font_size 8)))
+		(text "pixelY[10..0]" (rect 21 43 108 63)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 48)(pt 16 48)(line_width 3))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "clk" (rect 0 0 20 20)(font "Intel Clear" (font_size 8)))
+		(text "clk" (rect 21 59 41 79)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "resetN" (rect 0 0 46 20)(font "Intel Clear" (font_size 8)))
+		(text "resetN" (rect 21 75 67 95)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "startOfFrame" (rect 0 0 93 20)(font "Intel Clear" (font_size 8)))
+		(text "startOfFrame" (rect 21 91 114 111)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "key_left" (rect 0 0 56 20)(font "Intel Clear" (font_size 8)))
+		(text "key_left" (rect 21 107 77 127)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 112)(pt 16 112))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "key_right" (rect 0 0 66 20)(font "Intel Clear" (font_size 8)))
+		(text "key_right" (rect 21 123 87 143)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "collision " (rect 0 0 62 20)(font "Intel Clear" (font_size 8)))
+		(text "collision " (rect 21 139 83 159)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 144)(pt 16 144))
+	)
+	(port
+		(pt 272 32)
+		(output)
+		(text "playerDR" (rect 0 0 64 20)(font "Intel Clear" (font_size 8)))
+		(text "playerDR" (rect 187 27 251 47)(font "Intel Clear" (font_size 8)))
+		(line (pt 272 32)(pt 256 32))
+	)
+	(port
+		(pt 272 48)
+		(output)
+		(text "playerRGB[7..0]" (rect 0 0 109 20)(font "Intel Clear" (font_size 8)))
+		(text "playerRGB[7..0]" (rect 142 43 251 63)(font "Intel Clear" (font_size 8)))
+		(line (pt 272 48)(pt 256 48)(line_width 3))
+	)
+	(port
+		(pt 272 64)
+		(output)
+		(text "p_topLeftX[10..0]" (rect 0 0 123 20)(font "Intel Clear" (font_size 8)))
+		(text "p_topLeftX[10..0]" (rect 128 59 251 79)(font "Intel Clear" (font_size 8)))
+		(line (pt 272 64)(pt 256 64)(line_width 3))
+	)
+	(port
+		(pt 272 80)
+		(output)
+		(text "p_topLeftY[10..0]" (rect 0 0 123 20)(font "Intel Clear" (font_size 8)))
+		(text "p_topLeftY[10..0]" (rect 128 75 251 95)(font "Intel Clear" (font_size 8)))
+		(line (pt 272 80)(pt 256 80)(line_width 3))
+	)
+	(parameter
+		"border_margin"
+		"32"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"move_speed"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 256 176))
+	)
+	(annotation_block (parameter)(rect -48 -32 184 32))
+)
+(symbol
+	(rect 1216 336 1464 544)
+	(text "video_mux" (rect 5 0 74 15)(font "Arial" ))
+	(text "inst1" (rect 8 192 39 207)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 17 15)(font "Arial" ))
+		(text "clk" (rect 21 27 38 42)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "resetN" (rect 0 0 43 15)(font "Arial" ))
+		(text "resetN" (rect 21 43 64 58)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "playerDR" (rect 0 0 60 15)(font "Arial" ))
+		(text "playerDR" (rect 21 59 81 74)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "playerRGB[7..0]" (rect 0 0 100 15)(font "Arial" ))
+		(text "playerRGB[7..0]" (rect 21 75 121 90)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "p_missileDR" (rect 0 0 86 15)(font "Arial" ))
+		(text "p_missileDR" (rect 21 91 107 106)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "p_missileRGB[7..0]" (rect 0 0 126 15)(font "Arial" ))
+		(text "p_missileRGB[7..0]" (rect 21 107 147 122)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112)(line_width 3))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "aliensDR" (rect 0 0 61 15)(font "Arial" ))
+		(text "aliensDR" (rect 21 123 82 138)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "aliensRGB[7..0]" (rect 0 0 101 15)(font "Arial" ))
+		(text "aliensRGB[7..0]" (rect 21 139 122 154)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144)(line_width 3))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "backgroundRGB[7..0]" (rect 0 0 138 15)(font "Arial" ))
+		(text "backgroundRGB[7..0]" (rect 21 155 159 170)(font "Arial" ))
+		(line (pt 0 160)(pt 16 160)(line_width 3))
+	)
+	(port
+		(pt 248 32)
+		(output)
+		(text "RGBOut[7..0]" (rect 0 0 83 15)(font "Arial" ))
+		(text "RGBOut[7..0]" (rect 157 27 227 42)(font "Arial" ))
+		(line (pt 248 32)(pt 232 32)(line_width 3))
+	)
+	(drawing
+		(rectangle (rect 16 16 232 192))
+	)
+)
+(symbol
+	(rect 544 -24 848 168)
+	(text "PLAYER_MISSILE_BLOCK" (rect 5 0 182 20)(font "Intel Clear" (font_size 8)))
+	(text "inst13" (rect 8 169 48 188)(font "Intel Clear" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "pixelX[10..0]" (rect 0 0 87 20)(font "Intel Clear" (font_size 8)))
+		(text "pixelX[10..0]" (rect 21 27 108 47)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 32)(pt 16 32)(line_width 3))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "pixelY[10..0]" (rect 0 0 87 20)(font "Intel Clear" (font_size 8)))
+		(text "pixelY[10..0]" (rect 21 43 108 63)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 48)(pt 16 48)(line_width 3))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "clk" (rect 0 0 20 20)(font "Intel Clear" (font_size 8)))
+		(text "clk" (rect 21 59 41 79)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "resetN" (rect 0 0 46 20)(font "Intel Clear" (font_size 8)))
+		(text "resetN" (rect 21 75 67 95)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "startOfFrame" (rect 0 0 93 20)(font "Intel Clear" (font_size 8)))
+		(text "startOfFrame" (rect 21 91 114 111)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "key_fire" (rect 0 0 55 20)(font "Intel Clear" (font_size 8)))
+		(text "key_fire" (rect 21 107 76 127)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 112)(pt 16 112))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "hit_missile" (rect 0 0 74 20)(font "Intel Clear" (font_size 8)))
+		(text "hit_missile" (rect 21 123 95 143)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "p_topLeftX[10..0]" (rect 0 0 123 20)(font "Intel Clear" (font_size 8)))
+		(text "p_topLeftX[10..0]" (rect 21 139 144 159)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 144)(pt 16 144)(line_width 3))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "p_topLeftY[10..0]" (rect 0 0 123 20)(font "Intel Clear" (font_size 8)))
+		(text "p_topLeftY[10..0]" (rect 21 155 144 175)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 160)(pt 16 160)(line_width 3))
+	)
+	(port
+		(pt 304 32)
+		(output)
+		(text "p_missileDR" (rect 0 0 84 20)(font "Intel Clear" (font_size 8)))
+		(text "p_missileDR" (rect 199 27 283 47)(font "Intel Clear" (font_size 8)))
+		(line (pt 304 32)(pt 288 32))
+	)
+	(port
+		(pt 304 48)
+		(output)
+		(text "p_missileRGB[7..0]" (rect 0 0 129 20)(font "Intel Clear" (font_size 8)))
+		(text "p_missileRGB[7..0]" (rect 154 43 283 63)(font "Intel Clear" (font_size 8)))
+		(line (pt 304 48)(pt 288 48)(line_width 3))
+	)
+	(drawing
+		(rectangle (rect 16 16 288 176))
+	)
+)
+(symbol
+	(rect 1240 -16 1448 160)
+	(text "hit_detector" (rect 5 0 80 15)(font "Arial" ))
+	(text "inst15" (rect 8 160 48 179)(font "Intel Clear" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 17 15)(font "Arial" ))
+		(text "clk" (rect 21 27 38 42)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "resetN" (rect 0 0 43 15)(font "Arial" ))
+		(text "resetN" (rect 21 43 64 58)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "startOfFrame" (rect 0 0 84 15)(font "Arial" ))
+		(text "startOfFrame" (rect 21 59 105 74)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "playerDR" (rect 0 0 60 15)(font "Arial" ))
+		(text "playerDR" (rect 21 75 81 90)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "p_missileDR" (rect 0 0 86 15)(font "Arial" ))
+		(text "p_missileDR" (rect 21 91 107 106)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "aliensDR" (rect 0 0 61 15)(font "Arial" ))
+		(text "aliensDR" (rect 21 107 82 122)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "a_missileDR" (rect 0 0 86 15)(font "Arial" ))
+		(text "a_missileDR" (rect 21 123 107 138)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 208 32)
+		(output)
+		(text "hit_player" (rect 0 0 62 15)(font "Arial" ))
+		(text "hit_player" (rect 135 27 197 42)(font "Arial" ))
+		(line (pt 208 32)(pt 192 32))
+	)
+	(port
+		(pt 208 48)
+		(output)
+		(text "hit_p_missile" (rect 0 0 88 15)(font "Arial" ))
+		(text "hit_p_missile" (rect 113 43 201 58)(font "Arial" ))
+		(line (pt 208 48)(pt 192 48))
+	)
+	(port
+		(pt 208 64)
+		(output)
+		(text "hit_alien" (rect 0 0 55 15)(font "Arial" ))
+		(text "hit_alien" (rect 141 59 196 74)(font "Arial" ))
+		(line (pt 208 64)(pt 192 64))
+	)
+	(port
+		(pt 208 80)
+		(output)
+		(text "hit_a_missile" (rect 0 0 88 15)(font "Arial" ))
+		(text "hit_a_missile" (rect 113 75 201 90)(font "Arial" ))
+		(line (pt 208 80)(pt 192 80))
+	)
+	(drawing
+		(rectangle (rect 16 16 192 160))
+	)
+)
+(symbol
+	(rect 1168 120 1200 152)
+	(text "GND" (rect 8 16 33 29)(font "Arial" (font_size 6)))
+	(text "inst16" (rect 3 21 43 40)(font "Intel Clear" )(invisible))
+	(port
+		(pt 16 0)
+		(output)
+		(text "1" (rect 18 0 26 16)(font "Courier New" (bold))(invisible))
+		(text "1" (rect 18 0 26 16)(font "Courier New" (bold))(invisible))
+		(line (pt 16 8)(pt 16 0))
+	)
+	(drawing
+		(line (pt 8 8)(pt 16 16))
+		(line (pt 16 16)(pt 24 8))
+		(line (pt 8 8)(pt 24 8))
 	)
 )
 (connector
@@ -1260,12 +1297,6 @@ agreement for further details.
 	(text "keyIsPressed[6]" (rect -142 168 -43 187)(font "Intel Clear" ))
 	(pt -160 184)
 	(pt -48 184)
-)
-(connector
-	(text "playerRGB[7..0]" (rect 218 88 314 107)(font "Intel Clear" ))
-	(pt 208 104)
-	(pt 344 104)
-	(bus)
 )
 (connector
 	(text "pixelX[10..0]" (rect 1994 352 2070 367)(font "Arial" ))
@@ -1478,83 +1509,6 @@ agreement for further details.
 	(bus)
 )
 (connector
-	(text "SQR_topLeftX[10..0]" (rect -510 1120 -381 1139)(font "Intel Clear" ))
-	(pt -536 1136)
-	(pt -416 1136)
-	(bus)
-)
-(connector
-	(text "resetN" (rect -512 1288 -472 1307)(font "Intel Clear" ))
-	(pt -432 1304)
-	(pt -528 1304)
-)
-(connector
-	(text "clk" (rect -513 1272 -496 1291)(font "Intel Clear" ))
-	(pt -528 1288)
-	(pt -432 1288)
-)
-(connector
-	(text "SQR_topLeftX[10..0]" (rect -526 1336 -397 1355)(font "Intel Clear" ))
-	(pt -552 1352)
-	(pt -432 1352)
-	(bus)
-)
-(connector
-	(text "pixelY[10..0]" (rect -518 1320 -439 1339)(font "Intel Clear" ))
-	(pt -552 1336)
-	(pt -432 1336)
-	(bus)
-)
-(connector
-	(text "pixelX[10..0]" (rect -518 1304 -438 1323)(font "Intel Clear" ))
-	(pt -552 1320)
-	(pt -432 1320)
-	(bus)
-)
-(connector
-	(text "Box_offsetX[10..0]" (rect -198 1272 -80 1291)(font "Intel Clear" ))
-	(pt -208 1288)
-	(pt -96 1288)
-	(bus)
-)
-(connector
-	(text "Box_offsetY[10..0]" (rect -198 1288 -82 1307)(font "Intel Clear" ))
-	(pt -208 1304)
-	(pt -96 1304)
-	(bus)
-)
-(connector
-	(text "boxDrawingRequest" (rect -198 1304 -72 1323)(font "Intel Clear" ))
-	(pt -208 1320)
-	(pt -96 1320)
-)
-(connector
-	(text "boxRGB[7..0]" (rect -198 1320 -116 1339)(font "Intel Clear" ))
-	(pt -208 1336)
-	(pt -96 1336)
-	(bus)
-)
-(connector
-	(pt -432 1368)
-	(pt -680 1368)
-	(bus)
-)
-(connector
-	(text "clk" (rect -945 1352 -928 1371)(font "Intel Clear" ))
-	(pt -960 1368)
-	(pt -896 1368)
-)
-(connector
-	(text "resetN" (rect -944 1368 -904 1387)(font "Intel Clear" ))
-	(pt -960 1384)
-	(pt -896 1384)
-)
-(connector
-	(text "singleHit" (rect -950 1384 -895 1403)(font "Intel Clear" ))
-	(pt -960 1400)
-	(pt -896 1400)
-)
-(connector
 	(pt -736 -8)
 	(pt -688 -8)
 )
@@ -1612,44 +1566,6 @@ agreement for further details.
 	(pt -696 520)
 )
 (connector
-	(text "pixelX[10..0]" (rect -142 440 -66 455)(font "Arial" ))
-	(pt -48 456)
-	(pt -160 456)
-	(bus)
-)
-(connector
-	(text "pixelY[10..0]" (rect -142 456 -66 471)(font "Arial" ))
-	(pt -48 472)
-	(pt -160 472)
-	(bus)
-)
-(connector
-	(text "clk" (rect -142 472 -125 491)(font "Intel Clear" ))
-	(pt -48 488)
-	(pt -160 488)
-)
-(connector
-	(text "resetN" (rect -142 488 -102 507)(font "Intel Clear" ))
-	(pt -48 504)
-	(pt -160 504)
-)
-(connector
-	(text "startOfFrame" (rect -142 504 -59 523)(font "Intel Clear" ))
-	(pt -48 520)
-	(pt -160 520)
-)
-(connector
-	(text "aliensRGB[7..0]" (rect 226 456 321 475)(font "Intel Clear" ))
-	(pt 216 472)
-	(pt 352 472)
-	(bus)
-)
-(connector
-	(text "aliensDR" (rect 224 440 278 459)(font "Intel Clear" ))
-	(pt 216 456)
-	(pt 352 456)
-)
-(connector
 	(text "backgroundRGB[7..0]" (rect 194 824 328 843)(font "Intel Clear" ))
 	(pt 184 840)
 	(pt 320 840)
@@ -1705,53 +1621,224 @@ agreement for further details.
 	(bus)
 )
 (connector
-	(text "aliensDR" (rect 1096 416 1150 435)(font "Intel Clear" ))
-	(pt 1088 432)
-	(pt 1216 432)
-)
-(connector
-	(text "aliensRGB[7..0]" (rect 1098 432 1193 451)(font "Intel Clear" ))
-	(pt 1088 448)
-	(pt 1216 448)
-	(bus)
-)
-(connector
-	(text "backgroundRGB[7..0]" (rect 1098 448 1232 467)(font "Intel Clear" ))
+	(text "aliensDR" (rect 1096 448 1150 467)(font "Intel Clear" ))
 	(pt 1088 464)
 	(pt 1216 464)
+)
+(connector
+	(text "aliensRGB[7..0]" (rect 1098 464 1193 483)(font "Intel Clear" ))
+	(pt 1088 480)
+	(pt 1216 480)
 	(bus)
 )
 (connector
-	(text "playerDR" (rect 216 72 271 91)(font "Intel Clear" ))
-	(pt 208 88)
-	(pt 344 88)
+	(text "backgroundRGB[7..0]" (rect 1098 480 1232 499)(font "Intel Clear" ))
+	(pt 1088 496)
+	(pt 1216 496)
+	(bus)
 )
 (connector
-	(pt -48 536)
-	(pt -120 536)
+	(text "aliensRGB[7..0]" (rect 234 456 329 475)(font "Intel Clear" ))
+	(pt 224 472)
+	(pt 360 472)
+	(bus)
 )
 (connector
-	(pt -120 536)
-	(pt -120 552)
+	(text "aliensDR" (rect 232 440 286 459)(font "Intel Clear" ))
+	(pt 224 456)
+	(pt 360 456)
+)
+(connector
+	(text "pixelX[10..0]" (rect -134 440 -58 455)(font "Arial" ))
+	(pt -152 456)
+	(pt -40 456)
+	(bus)
+)
+(connector
+	(text "pixelY[10..0]" (rect -134 456 -58 471)(font "Arial" ))
+	(pt -152 472)
+	(pt -40 472)
+	(bus)
+)
+(connector
+	(text "clk" (rect -134 472 -117 491)(font "Intel Clear" ))
+	(pt -152 488)
+	(pt -40 488)
+)
+(connector
+	(text "resetN" (rect -134 488 -94 507)(font "Intel Clear" ))
+	(pt -152 504)
+	(pt -40 504)
+)
+(connector
+	(text "startOfFrame" (rect -134 504 -51 523)(font "Intel Clear" ))
+	(pt -152 520)
+	(pt -40 520)
+)
+(connector
+	(text "playerRGB[7..0]" (rect 234 88 330 107)(font "Intel Clear" ))
+	(pt 336 104)
+	(pt 224 104)
+	(bus)
+)
+(connector
+	(text "playerDR" (rect 232 72 287 91)(font "Intel Clear" ))
+	(pt 336 88)
+	(pt 224 88)
+)
+(connector
+	(text "pixelX[10..0]" (rect 450 -8 526 7)(font "Arial" ))
+	(pt 432 8)
+	(pt 544 8)
+	(bus)
+)
+(connector
+	(text "pixelY[10..0]" (rect 450 8 526 23)(font "Arial" ))
+	(pt 432 24)
+	(pt 544 24)
+	(bus)
+)
+(connector
+	(text "clk" (rect 450 24 467 43)(font "Intel Clear" ))
+	(pt 432 40)
+	(pt 544 40)
+)
+(connector
+	(text "resetN" (rect 450 40 490 59)(font "Intel Clear" ))
+	(pt 432 56)
+	(pt 544 56)
+)
+(connector
+	(text "startOfFrame" (rect 450 56 533 75)(font "Intel Clear" ))
+	(pt 432 72)
+	(pt 544 72)
+)
+(connector
+	(pt 224 120)
+	(pt 544 120)
+	(bus)
+)
+(connector
+	(pt 224 136)
+	(pt 544 136)
+	(bus)
+)
+(connector
+	(text "keyIsPressed[8]" (rect 450 72 549 91)(font "Intel Clear" ))
+	(pt 432 88)
+	(pt 544 88)
+)
+(connector
+	(text "p_missileDR" (rect 856 -8 933 11)(font "Intel Clear" ))
+	(pt 960 8)
+	(pt 848 8)
+)
+(connector
+	(text "p_missileRGB[7..0]" (rect 858 8 977 27)(font "Intel Clear" ))
+	(pt 960 24)
+	(pt 848 24)
+	(bus)
+)
+(connector
+	(text "p_missileDR" (rect 1096 416 1173 435)(font "Intel Clear" ))
+	(pt 1216 432)
+	(pt 1088 432)
+)
+(connector
+	(text "p_missileRGB[7..0]" (rect 1098 432 1217 451)(font "Intel Clear" ))
+	(pt 1216 448)
+	(pt 1088 448)
+	(bus)
+)
+(connector
+	(text "clk" (rect 1146 0 1163 19)(font "Intel Clear" ))
+	(pt 1128 16)
+	(pt 1240 16)
+)
+(connector
+	(text "resetN" (rect 1146 16 1186 35)(font "Intel Clear" ))
+	(pt 1128 32)
+	(pt 1240 32)
+)
+(connector
+	(text "startOfFrame" (rect 1146 32 1229 51)(font "Intel Clear" ))
+	(pt 1128 48)
+	(pt 1240 48)
+)
+(connector
+	(text "p_missileDR" (rect 1144 64 1221 83)(font "Intel Clear" ))
+	(pt 1240 80)
+	(pt 1128 80)
+)
+(connector
+	(text "playerDR" (rect 1144 48 1199 67)(font "Intel Clear" ))
+	(pt 1240 64)
+	(pt 1128 64)
+)
+(connector
+	(text "aliensDR" (rect 1144 80 1198 99)(font "Intel Clear" ))
+	(pt 1240 96)
+	(pt 1128 96)
+)
+(connector
+	(pt 1184 120)
+	(pt 1184 112)
+)
+(connector
+	(pt 1184 112)
+	(pt 1240 112)
+)
+(connector
+	(text "hit_player" (rect -142 184 -81 203)(font "Intel Clear" ))
+	(pt -48 200)
+	(pt -160 200)
+)
+(connector
+	(text "hit_player" (rect 1466 0 1527 19)(font "Intel Clear" ))
+	(pt 1448 16)
+	(pt 1552 16)
+)
+(connector
+	(text "hit_alien" (rect 1466 32 1519 51)(font "Intel Clear" ))
+	(pt 1552 48)
+	(pt 1448 48)
+)
+(connector
+	(text "hit_p_alien" (rect 1466 48 1534 67)(font "Intel Clear" ))
+	(pt 1552 64)
+	(pt 1448 64)
+)
+(connector
+	(text "hit_p_missile" (rect 1466 16 1549 35)(font "Intel Clear" ))
+	(pt 1552 32)
+	(pt 1448 32)
+)
+(connector
+	(text "hit_alien" (rect -134 520 -81 539)(font "Intel Clear" ))
+	(pt -40 536)
+	(pt -152 536)
+)
+(connector
+	(text "hit_p_missile" (rect 450 88 533 107)(font "Intel Clear" ))
+	(pt 544 104)
+	(pt 432 104)
 )
 (junction (pt 600 984))
 (junction (pt 1824 976))
 (junction (pt 1824 992))
 (text "Output to 7Seg" (rect 1184 944 1293 964)(font "Intel Clear" (font_size 8)))
-(text "Add here the \"square_object\" and  \"random\" modules" (rect -744 1072 -248 1096)(font "Intel Clear" (font_size 10)(bold)))
 (text "31.5 MHz Clock genrtaor" (rect -672 384 -499 404)(font "Intel Clear" (font_size 8)))
 (text "Sound Unit" (rect 480 784 583 808)(font "Intel Clear" (font_size 10)(bold)))
 (text "Player Move & Draw" (rect -168 -80 -27 -60)(font "Intel Clear" (font_size 8)(bold)))
 (text "Keyboard Interface" (rect -912 -72 -735 -48)(font "Intel Clear" (font_size 10)(bold)))
 (text "Background" (rect -168 776 -55 800)(font "Intel Clear" (font_size 10)(bold)))
 (text "Player Missile Move & Draw" (rect 424 -80 618 -60)(font "Intel Clear" (font_size 8)(bold)))
-(text "Hit Logic" (rect 1080 -80 1142 -60)(font "Intel Clear" (font_size 8)(bold)))
 (text "Aliens Move & Draw" (rect -168 344 -27 364)(font "Intel Clear" (font_size 8)(bold)))
 (text "Aliens Missile Move & Draw" (rect 424 344 618 364)(font "Intel Clear" (font_size 8)(bold)))
 (text "VGA" (rect 1680 312 1711 332)(font "Intel Clear" (font_size 8)(bold)))
 (text "Game Controller" (rect 1680 -80 1798 -60)(font "Intel Clear" (font_size 8)(bold)))
 (text "MUX" (rect 1080 312 1114 332)(font "Intel Clear" (font_size 8)(bold)))
-(rectangle (rect -1008 1048 -72 1480)(color 0 0 0)(line_width 3))
+(text "Hit Detector" (rect 1080 -80 1166 -60)(font "Intel Clear" (font_size 8)(bold)))
 (rectangle (rect -184 -88 384 264)(color 0 0 0)(line_width 2))
 (rectangle (rect -936 -80 -280 160)(color 0 0 0)(line_width 2))
 (rectangle (rect 1064 -88 1632 264)(color 0 0 0)(line_width 2))

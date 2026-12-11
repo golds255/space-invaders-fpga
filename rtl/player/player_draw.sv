@@ -4,17 +4,17 @@ module player_draw (
     input logic resetN,
     input logic [10:0] offsetX,  // offset from top left corner
     input logic [10:0] offsetY,
-    input logic InsideRectangle,  // input that the pixel is within a bracket 
-    output logic drawingRequest,  // output that the pixel should be dispalyed 
+    input logic in_bounds,  // input that the pixel is within a bracket
+    output logic drawingRequest,  // output that the pixel should be dispalyed
     output logic [7:0] RGBout
 );
 
-  // this is the divider used to access the right pixel 
-  localparam int OBJECT_NUMBER_OF_Y_BITS = 4;  // 2^4 = 16 
-  localparam int OBJECT_NUMBER_OF_X_BITS = 3;  // 2^3 = 8 
+  // this is the divider used to access the right pixel
+  localparam int OBJECT_NUMBER_OF_Y_BITS = 4;  // 2^4 = 16
+  localparam int OBJECT_NUMBER_OF_X_BITS = 3;  // 2^3 = 8
   localparam int ADDR_WIDTH = OBJECT_NUMBER_OF_X_BITS + OBJECT_NUMBER_OF_Y_BITS;  // 7 bits
 
-  localparam logic [7:0] TRANSPARENT_ENCODING = 8'hFF;
+  localparam logic [7:0] TRANSPARENT = 8'hFF;
 
   logic [ADDR_WIDTH-1:0] address;
   logic [7:0] color;
@@ -41,15 +41,15 @@ module player_draw (
 
   always_ff @(posedge clk or negedge resetN) begin
     if (!resetN) begin
-      RGBout <= TRANSPARENT_ENCODING;
+      RGBout <= TRANSPARENT;
     end else begin
-      RGBout <= TRANSPARENT_ENCODING;  // default  
+      RGBout <= TRANSPARENT;  // default
 
-      if (InsideRectangle == 1'b1) begin
+      if (in_bounds == 1'b1) begin
         RGBout <= color;
       end
     end
   end
 
-  assign drawingRequest = (RGBout != TRANSPARENT_ENCODING) ? 1'b1 : 1'b0;
+  assign drawingRequest = (RGBout != TRANSPARENT) ? 1'b1 : 1'b0;
 endmodule

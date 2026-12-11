@@ -3,6 +3,8 @@ module video_mux (
     input logic resetN,
     input logic playerDR,
     input logic [7:0] playerRGB,
+    input logic p_missileDR,
+    input logic [7:0] p_missileRGB,
     input logic aliensDR,
     input logic [7:0] aliensRGB,
     input logic [7:0] backgroundRGB,
@@ -13,8 +15,9 @@ module video_mux (
     if (!resetN) begin
       RGBOut <= 8'b0;
     end else begin
-      if (playerDR == 1'b1) RGBOut <= playerRGB;
-      else if (aliensDR == 1'b1) RGBOut <= aliensRGB;
+      if (playerDR) RGBOut <= playerRGB;
+      else if (p_missileDR) RGBOut <= p_missileRGB;
+      else if (aliensDR) RGBOut <= aliensRGB;
       else RGBOut <= backgroundRGB;
     end
   end

@@ -6,13 +6,13 @@ module background_draw (
     output logic [7:0] backgroundRGB
 );
 
-  localparam logic [7:0] COLOR_BLACK = 8'h00;
+  localparam logic [7:0] BLACK = 8'h00;
 
   always_ff @(posedge clk or negedge resetN) begin
     if (!resetN) begin
-      backgroundRGB <= COLOR_BLACK;
+      backgroundRGB <= BLACK;
     end else begin
-      backgroundRGB <= COLOR_BLACK;  // current background place holder
+      backgroundRGB <= BLACK;  // current background place holder
     end
   end
 
