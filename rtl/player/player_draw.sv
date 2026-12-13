@@ -21,23 +21,13 @@ module player_draw (
 
   assign address = {offsetY[3:1], offsetX[4:1]};  // Scaling sprite by x2
 
-  lpm_rom #(
-      .LPM_WIDTH             (8),
-      .LPM_WIDTHAD           (ADDR_WIDTH),
-      .LPM_NUMWORDS          (128),
-      .LPM_FILE              ("rtl/player/player_sprite.mif"),
-      .LPM_TYPE              ("LPM_ROM"),
-      .LPM_ADDRESS_CONTROL   ("REGISTERED"),
-      .LPM_OUTDATA           ("UNREGISTERED"),
-      .AUTO_CARRY_CHAINS     ("ON"),
-      .AUTO_CASCADE_BUFFERS  ("ON"),
-      .INTENDED_DEVICE_FAMILY("Cyclone V")
+  sprite_rom #(
+      .MIF_FILE("rtl/player/player_sprite.mif")
   ) rom_inst (
+      .clk    (clk),
       .address(address),
-      .inclock(clk),
       .q      (color)
   );
-
 
   always_ff @(posedge clk or negedge resetN) begin
     if (!resetN) begin
