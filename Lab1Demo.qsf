@@ -302,9 +302,6 @@ set_global_assignment -name BDF_FILE rtl/audio/AUDIO.bdf
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/ToneDecoder.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/SinTable.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/prescaler.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/Mili_sec_counter.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/melody_player_1.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/JukeBox1.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/addr_counter.sv
 set_global_assignment -name QXP_FILE KBDINTF.qxp
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/control/game_controller.sv
