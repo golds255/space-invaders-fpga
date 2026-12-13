@@ -23,13 +23,14 @@ module aliens_logic #(
     output logic signed [10:0] topLeftY  // can be negative , if the object is partliy outside
 );
 
-  localparam int SCREEN_WIDTH   = 640;
-  localparam int ROWS           = 5;
-  localparam int COLS           = 11;
-  localparam int CELL_W         = 32;
-  localparam int CELL_H         = 32;
-  localparam int BORDER_MARGIN  = 32;
-  localparam int BOTTOM_LIMIT_Y = 400;
+  localparam int         SCREEN_WIDTH   = 640;
+  localparam int         ROWS           = 5;
+  localparam int         COLS           = 11;
+  localparam int         CELL_W         = 32;
+  localparam int         CELL_H         = 32;
+  localparam int         BORDER_MARGIN  = 32;
+  localparam int         BOTTOM_LIMIT_Y = 400;
+  localparam logic [4:0] EXPLODE_FRAMES = 5'd15;
 
   typedef enum logic [1:0] {
     ST_STEP,
@@ -61,11 +62,21 @@ module aliens_logic #(
   logic dir_right;
   logic [8:0] step_count;
 
+  // Explosion registers
+  logic [2:0] explode_row;
+  logic [3:0] explode_col;
+  logic [4:0] explode_timer;
+
   always_ff @(posedge clk or negedge resetN) begin : matrix_memory
     if (!resetN) begin
+      explode_row   <= 3'd0;
+      explode_col   <= 4'd0;
+      explode_timer <= 5'd0;
+
+      // Populate matrix, currently only one level type
       for (int r = 0; r < ROWS; r++) begin
         for (int c = 0; c < COLS; c++) begin
-          case (r)  // Populate matrix, currently only one level type
+          case (r)
             0:       matrix[r][c] <= '{is_alive: 1'b1, alien_type: SQUID, color_idx: 2'd0};
             1, 2:    matrix[r][c] <= '{is_alive: 1'b1, alien_type: CRAB, color_idx: 2'd1};
             3, 4:    matrix[r][c] <= '{is_alive: 1'b1, alien_type: OCTOPUS, color_idx: 2'd2};
@@ -73,9 +84,15 @@ module aliens_logic #(
           endcase
         end
       end
+
     end else begin
-      if (hit_alien && (hit_row < ROWS) && (hit_col < COLS)) begin
+      if (hit_alien && (hit_row < ROWS) && (hit_col < COLS) && matrix[hit_row][hit_col].is_alive) begin
         matrix[hit_row][hit_col].is_alive <= 1'b0;  // Hit detection
+        explode_row <= hit_row;
+        explode_col <= hit_col;
+        explode_timer <= EXPLODE_FRAMES;
+      end else if (startOfFrame) begin
+        if (explode_timer > 5'd0) explode_timer <= explode_timer - 5'd1;
       end
     end
   end
@@ -170,7 +187,11 @@ module aliens_logic #(
     topLeftX = x_pos;
     topLeftY = y_pos;
 
-    if ((cur_row < ROWS) && (cur_col < COLS)) begin
+    if ((explode_timer > 0) && (cur_row == explode_row) && (cur_col == explode_col)) begin
+      cell_alive = 1'b1;
+      cell_type  = 2'd3;
+      cell_color = 2'd3;
+    end else if ((cur_row < ROWS) && (cur_col < COLS)) begin
       cell_alive = matrix[cur_row][cur_col].is_alive;
       cell_type  = matrix[cur_row][cur_col].alien_type;
       cell_color = matrix[cur_row][cur_col].color_idx;

@@ -26,6 +26,7 @@ module aliens_draw (
   logic [7:0] squid0_px, squid1_px;
   logic [7:0] crab0_px, crab1_px;
   logic [7:0] octo0_px, octo1_px;
+  logic [7:0] explode_px;
 
   logic [6:0] rom_addr;
   logic in_sprite_y;
@@ -77,6 +78,13 @@ module aliens_draw (
       .address(rom_addr),
       .q(octo1_px)
   );
+  sprite_rom #(
+      .MIF_FILE("rtl/aliens/alien_explosion.mif")
+  ) u_explode (
+      .clk(clk),
+      .address(rom_addr),
+      .q(explode_px)
+  );
 
   assign cur_col = offsetX[8:5];
   assign cur_row = offsetY[7:5];
@@ -87,12 +95,13 @@ module aliens_draw (
     case ({
       type_d, anim_d
     })
-      3'b000:  rom_px = squid0_px;
-      3'b001:  rom_px = squid1_px;
-      3'b010:  rom_px = crab0_px;
-      3'b011:  rom_px = crab1_px;
-      3'b100:  rom_px = octo0_px;
-      3'b101:  rom_px = octo1_px;
+      3'b000: rom_px = squid0_px;
+      3'b001: rom_px = squid1_px;
+      3'b010: rom_px = crab0_px;
+      3'b011: rom_px = crab1_px;
+      3'b100: rom_px = octo0_px;
+      3'b101: rom_px = octo1_px;
+      3'b110, 3'b111: rom_px = explode_px;
       default: rom_px = TRANSPARENT;
     endcase
   end

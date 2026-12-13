@@ -94,6 +94,13 @@ agreement for further details.
 		(text "reached_bottom" (rect 125 75 243 95)(font "Intel Clear" (font_size 8)))
 		(line (pt 264 80)(pt 248 80))
 	)
+	(port
+		(pt 264 96)
+		(output)
+		(text "anim_frame" (rect 0 0 82 20)(font "Intel Clear" (font_size 8)))
+		(text "anim_frame" (rect 161 91 243 111)(font "Intel Clear" (font_size 8)))
+		(line (pt 264 96)(pt 248 96))
+	)
 	(parameter
 		"step_period"
 		"60"

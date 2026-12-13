@@ -192,6 +192,22 @@ agreement for further details.
 		(line (pt 78 12)(pt 82 8))
 	)
 )
+(pin
+	(output)
+	(rect 1416 480 1592 496)
+	(text "OUTPUT" (rect 1 0 51 13)(font "Arial" (font_size 6)))
+	(text "anim_frame" (rect 90 0 165 19)(font "Intel Clear" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+)
 (symbol
 	(rect 1024 288 1248 496)
 	(text "aliens_draw" (rect 5 0 85 15)(font "Arial" ))
@@ -744,4 +760,9 @@ agreement for further details.
 	(text "reached_bottom" (rect 1314 456 1417 475)(font "Intel Clear" ))
 	(pt 1416 472)
 	(pt 1296 472)
+)
+(connector
+	(text "anim_frame" (rect 1314 472 1389 491)(font "Intel Clear" ))
+	(pt 1296 488)
+	(pt 1416 488)
 )

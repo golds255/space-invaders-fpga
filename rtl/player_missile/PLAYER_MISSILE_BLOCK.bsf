@@ -101,6 +101,13 @@ agreement for further details.
 		(text "p_missileRGB[7..0]" (rect 154 43 283 63)(font "Intel Clear" (font_size 8)))
 		(line (pt 304 48)(pt 288 48)(line_width 3))
 	)
+	(port
+		(pt 304 64)
+		(output)
+		(text "p_missile_active" (rect 0 0 114 20)(font "Intel Clear" (font_size 8)))
+		(text "p_missile_active" (rect 169 59 283 79)(font "Intel Clear" (font_size 8)))
+		(line (pt 304 64)(pt 288 64))
+	)
 	(drawing
 		(rectangle (rect 16 16 288 176))
 	)
