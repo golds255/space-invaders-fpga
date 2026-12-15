@@ -26,9 +26,9 @@ module shields_logic #(
     output logic signed [10:0] topLeftY
 );
 
-localparam ROWS = 1 << Y_SECTIONS_BITS;
-localparam COLS = 1 << X_SECTIONS_BITS;
-localparam MASK_SIZE = ROWS*COLS;
+localparam int ROWS = 1 << Y_SECTIONS_BITS;
+localparam int COLS = 1 << X_SECTIONS_BITS;
+localparam int MASK_SIZE = ROWS*COLS;
 
 logic [MAX_HP_BITS-1:0] level_max_hp;
 logic signed [10:0] x_pos;

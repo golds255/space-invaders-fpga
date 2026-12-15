@@ -7,6 +7,8 @@ module video_mux (
     input logic [7:0] p_missileRGB,
     input logic aliensDR,
     input logic [7:0] aliensRGB,
+    input logic shieldsDR,
+    input logic [7:0] shieldsRGB,
     input logic [7:0] backgroundRGB,
     output logic [7:0] RGBOut
 );
@@ -18,6 +20,7 @@ module video_mux (
       if (playerDR) RGBOut <= playerRGB;
       else if (p_missileDR) RGBOut <= p_missileRGB;
       else if (aliensDR) RGBOut <= aliensRGB;
+      else if (shieldsDR) RGBOut <= shieldsRGB;
       else RGBOut <= backgroundRGB;
     end
   end
