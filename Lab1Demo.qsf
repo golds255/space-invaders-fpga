@@ -290,6 +290,12 @@ set_global_assignment -name SEARCH_PATH rtl/aliens_missile
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/common/const_val.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/common/lfsr_16bit.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/aliens_missile/aliens_missile_logic.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/aliens_missile/aliens_missile_draw.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/aliens_missile/aliens_missile_block.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/common/game_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/sound_controller.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/control/hit_detector.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/player_missile/player_missile_logic.sv
@@ -318,7 +324,6 @@ set_global_assignment -name SDC_FILE DE10_Standard_Audio.sdc
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/seg7/SEG7.SV
 set_global_assignment -name QIP_FILE CLK_31P5.qip
 set_global_assignment -name SIP_FILE CLK_31P5.sip
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/common/MyConstant.sv
 set_global_assignment -name CDF_FILE output_files/Chain2.cdf
 set_global_assignment -name BDF_FILE rtl/seg7/ALL_HEXSS.bdf
 set_global_assignment -name BDF_FILE rtl/SPACE_INVADERS_TOP.bdf
