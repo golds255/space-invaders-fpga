@@ -9,12 +9,12 @@ module player_draw (
     output logic [7:0] RGBout
 );
 
+  import game_pkg::*;
+
   // this is the divider used to access the right pixel
   localparam int OBJECT_NUMBER_OF_Y_BITS = 4;  // 2^4 = 16
   localparam int OBJECT_NUMBER_OF_X_BITS = 3;  // 2^3 = 8
   localparam int ADDR_WIDTH = OBJECT_NUMBER_OF_X_BITS + OBJECT_NUMBER_OF_Y_BITS;  // 7 bits
-
-  localparam logic [7:0] TRANSPARENT = 8'hFF;
 
   logic [ADDR_WIDTH-1:0] address;
   logic [7:0] color;

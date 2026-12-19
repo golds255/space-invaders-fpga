@@ -6,13 +6,13 @@ module background_draw (
     output logic [7:0] backgroundRGB
 );
 
-  localparam logic [7:0] BLACK = 8'h00;
+  import game_pkg::*;
 
   always_ff @(posedge clk or negedge resetN) begin
     if (!resetN) begin
-      backgroundRGB <= BLACK;
+      backgroundRGB <= COLOR_BLACK;
     end else begin
-      backgroundRGB <= BLACK;  // current background place holder
+      backgroundRGB <= COLOR_BLACK;  // current background place holder
     end
   end
 

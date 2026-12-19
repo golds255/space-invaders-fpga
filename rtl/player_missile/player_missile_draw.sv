@@ -11,17 +11,17 @@ module player_missile_draw #(
     output logic [7:0] RGBout
 );
 
-  localparam logic [7:0] TRANSPARENT = 8'hFF;
+  import game_pkg::*;
 
   logic valid_d;
 
   always_ff @(posedge clk or negedge resetN) begin : missile_draw
     if (!resetN) begin
       valid_d <= 1'b0;
-      RGBout <= TRANSPARENT;
+      RGBout  <= TRANSPARENT;
     end else begin
       valid_d <= in_bounds && active;
-      RGBout <= valid_d ? MISSILE_COLOR : TRANSPARENT;
+      RGBout  <= valid_d ? MISSILE_COLOR : TRANSPARENT;
     end
   end
 

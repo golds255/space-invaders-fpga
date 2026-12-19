@@ -20,11 +20,11 @@ module sound_controller (
 
   always_ff @(posedge clk or negedge resetN) begin : sound_seq
     if (!resetN) begin
-      alien_anim_d <= 1'b0;
+      alien_anim_d       <= 1'b0;
       p_missile_active_d <= 1'b0;
-      march_idx <= 2'd3;
-      march_timer <= 4'd0;
-      shoot_timer <= 4'd0;
+      march_idx          <= 2'd3;
+      march_timer        <= 4'd0;
+      shoot_timer        <= 4'd0;
     end else begin
       alien_anim_d <= alien_anim;
       p_missile_active_d <= p_missile_active;

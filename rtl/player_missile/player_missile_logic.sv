@@ -1,9 +1,9 @@
 module player_missile_logic #(
     parameter int MISSILE_W = 2,
     parameter int MISSILE_H = 8,
-    parameter int PLAYER_W = 32,
-    parameter int SPEED_Y = 8,
-    parameter int Y_MIN = 32
+    parameter int PLAYER_W  = 32,
+    parameter int SPEED_Y   = 8,
+    parameter int Y_MIN     = 32
 ) (
     input logic clk,
     input logic resetN,
@@ -23,11 +23,11 @@ module player_missile_logic #(
   } missile_sm_t;
 
   logic signed [10:0] spawn_x, spawn_y;
-  assign spawn_x = p_topLeftX + ((PLAYER_W - MISSILE_W) / 2 ) - 1;
+  assign spawn_x = p_topLeftX + ((PLAYER_W - MISSILE_W) / 2) - 1;
   assign spawn_y = p_topLeftY - MISSILE_H;
 
-  logic key_fire_d, fire_pulse, reached_top;
   missile_sm_t curr_state;
+  logic key_fire_d, fire_pulse, reached_top;
   logic signed [10:0] x_pos, y_pos;
 
   always_ff @(posedge clk or negedge resetN) begin : missile_sm
@@ -62,11 +62,11 @@ module player_missile_logic #(
   end
 
   always_comb begin : missile_comb
-    fire_pulse = key_fire && !key_fire_d;
+    fire_pulse  = key_fire && !key_fire_d;
     reached_top = (y_pos <= (Y_MIN + SPEED_Y));
-    active = (curr_state == ST_ACTIVE);
-    topLeftX = x_pos;
-    topLeftY = y_pos;
+    active      = (curr_state == ST_ACTIVE);
+    topLeftX    = x_pos;
+    topLeftY    = y_pos;
   end
 
 endmodule

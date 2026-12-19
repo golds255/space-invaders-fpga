@@ -1,27 +1,22 @@
 module aliens_draw (
     input logic clk,
     input logic resetN,
-    // From bounding_box
     input logic [10:0] offsetX,
     input logic [10:0] offsetY,
     input logic in_bounds,
-    // From aliens_logic
     input logic anim_frame,
     input logic cell_alive,
     input logic [1:0] cell_type,
     input logic [1:0] cell_color,
-    // Combinational lookup back to aliens_logic
     output logic [2:0] cur_row,
     output logic [3:0] cur_col,
-    // Pipelined hit coords back to aliens logic
     output logic [2:0] hit_row,
     output logic [3:0] hit_col,
-    // Video outputs
     output logic drawingRequest,
     output logic [7:0] RGBout
 );
 
-  localparam logic [7:0] TRANSPARENT = 8'hFF;
+  import game_pkg::*;
 
   logic [7:0] squid0_px, squid1_px;
   logic [7:0] crab0_px, crab1_px;
@@ -108,10 +103,10 @@ module aliens_draw (
 
   always_comb begin : color_palette
     case (color_d)
-      2'd0:    tint_rgb = 8'hE2;
-      2'd1:    tint_rgb = 8'h1F;
-      2'd2:    tint_rgb = 8'hFC;
-      default: tint_rgb = 8'hFE;
+      2'd0:    tint_rgb = COLOR_MAGENTA;
+      2'd1:    tint_rgb = COLOR_CYAN;
+      2'd2:    tint_rgb = COLOR_YELLOW;
+      default: tint_rgb = COLOR_WHITE;
     endcase
   end
 
