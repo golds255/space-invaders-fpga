@@ -1,4 +1,6 @@
-module aliens_logic #(
+module aliens_logic
+  import game_pkg::*;
+#(
     parameter int START_X     = 32,
     parameter int START_Y     = 48,
     parameter int STEP_X      = 8,
@@ -13,6 +15,8 @@ module aliens_logic #(
     input logic [2:0] hit_row,
     input logic [3:0] hit_col,
     input logic hit_alien,
+    input logic [2:0] shoot_row,
+    input logic [3:0] shoot_col,
     output logic anim_frame,
     output logic all_dead,
     output logic reached_bottom,
@@ -20,16 +24,11 @@ module aliens_logic #(
     output logic [1:0] cell_type,
     output logic [1:0] cell_color,
     output logic signed [10:0] topLeftX,  // output the top left corner
-    output logic signed [10:0] topLeftY  // can be negative , if the object is partliy outside
+    output logic signed [10:0] topLeftY,  // can be negative , if the object is partliy outside
+	 output logic shoot_alive,
+    output logic [1:0] shoot_type
 );
 
-  localparam int         SCREEN_WIDTH   = 640;
-  localparam int         ROWS           = 5;
-  localparam int         COLS           = 11;
-  localparam int         CELL_W         = 32;
-  localparam int         CELL_H         = 32;
-  localparam int         BORDER_MARGIN  = 32;
-  localparam int         BOTTOM_LIMIT_Y = 400;
   localparam logic [4:0] EXPLODE_FRAMES = 5'd15;
 
   typedef enum logic [1:0] {
@@ -38,24 +37,18 @@ module aliens_logic #(
     ST_END
   } aliens_sm_t;
 
-  typedef enum logic [1:0] {
-    SQUID   = 2'd0,
-    CRAB    = 2'd1,
-    OCTOPUS = 2'd2
-  } alien_type_t;
-
   typedef struct packed {
     logic        is_alive;    // alien_cell_t[4]   -> is_alive
     alien_type_t alien_type;  // alien_cell_t[3:2] -> alien_type_t
     logic [1:0]  color_idx;   // alien_cell_t[1:0] -> color idx
   } alien_cell_t;
 
-  alien_cell_t matrix[ROWS][COLS];
+  alien_cell_t matrix[ALIEN_ROWS][ALIEN_COLS];
   aliens_sm_t curr_state;
 
   logic signed [10:0] x_pos, y_pos;
-  logic [COLS-1:0] col_alive;
-  logic [ROWS-1:0] row_alive;
+  logic [ALIEN_COLS-1:0] col_alive;
+  logic [ALIEN_ROWS-1:0] row_alive;
   logic hit_right;
   logic hit_left;
   logic hit_edge;
@@ -74,8 +67,8 @@ module aliens_logic #(
       explode_timer <= 5'd0;
 
       // Populate matrix, currently only one level type
-      for (int r = 0; r < ROWS; r++) begin
-        for (int c = 0; c < COLS; c++) begin
+      for (int r = 0; r < ALIEN_ROWS; r++) begin
+        for (int c = 0; c < ALIEN_COLS; c++) begin
           case (r)
             0:       matrix[r][c] <= '{is_alive: 1'b1, alien_type: SQUID, color_idx: 2'd0};
             1, 2:    matrix[r][c] <= '{is_alive: 1'b1, alien_type: CRAB, color_idx: 2'd1};
@@ -86,7 +79,7 @@ module aliens_logic #(
       end
 
     end else begin
-      if (hit_alien && (hit_row < ROWS) && (hit_col < COLS) && matrix[hit_row][hit_col].is_alive) begin
+      if (hit_alien && (hit_row < ALIEN_ROWS) && (hit_col < ALIEN_COLS) && matrix[hit_row][hit_col].is_alive) begin
         matrix[hit_row][hit_col].is_alive <= 1'b0;  // Hit detection
         explode_row <= hit_row;
         explode_col <= hit_col;
@@ -103,8 +96,8 @@ module aliens_logic #(
 
     col_alive = '0;
     row_alive = '0;
-    for (int r = 0; r < ROWS; r++) begin
-      for (int c = 0; c < COLS; c++) begin
+    for (int r = 0; r < ALIEN_ROWS; r++) begin
+      for (int c = 0; c < ALIEN_COLS; c++) begin
         if (matrix[r][c].is_alive) begin
           col_alive[c] = 1'b1;
           row_alive[r] = 1'b1;
@@ -116,31 +109,31 @@ module aliens_logic #(
 
     // Last alive from left -> right is max_col
     max_col  = 0;
-    for (int c = 0; c < COLS; c++) begin
+    for (int c = 0; c < ALIEN_COLS; c++) begin
       if (col_alive[c]) max_col = c;
     end
 
     // Last alive from right -> left is min_col
-    min_col = COLS - 1;
-    for (int c = COLS - 1; c >= 0; c--) begin
+    min_col = ALIEN_COLS - 1;
+    for (int c = ALIEN_COLS - 1; c >= 0; c--) begin
       if (col_alive[c]) min_col = c;
     end
 
     max_row = 0;
-    for (int r = 0; r < ROWS; r++) begin
+    for (int r = 0; r < ALIEN_ROWS; r++) begin
       if (row_alive[r]) max_row = r;
     end
 
     // Convert active matrix bounds to screen pixel coordinates
-    left_edge_x    = x_pos + (min_col * CELL_W);
-    right_edge_x   = x_pos + ((max_col + 1) * CELL_W);
-    bottom_edge_y  = y_pos + ((max_row + 1) * CELL_H);
+    left_edge_x    = x_pos + (min_col * ALIEN_CELL_W);
+    right_edge_x   = x_pos + ((max_col + 1) * ALIEN_CELL_W);
+    bottom_edge_y  = y_pos + ((max_row + 1) * ALIEN_CELL_H);
 
     // Calculate if next step crosses a wall
-    hit_right      = (right_edge_x + STEP_X) > (SCREEN_WIDTH - BORDER_MARGIN);
+    hit_right      = (right_edge_x + STEP_X) > (SCREEN_W - BORDER_MARGIN);
     hit_left       = (left_edge_x - STEP_X) < (BORDER_MARGIN);
     hit_edge       = (dir_right && hit_right) || (!dir_right && hit_left);
-    reached_bottom = !all_dead && (bottom_edge_y >= BOTTOM_LIMIT_Y);
+    reached_bottom = !all_dead && (bottom_edge_y >= PLAYFIELD_BOTTOM_Y);
   end
 
   always_ff @(posedge clk or negedge resetN) begin : movement_fsm
@@ -191,7 +184,7 @@ module aliens_logic #(
       cell_alive = 1'b1;
       cell_type  = 2'd3;
       cell_color = 2'd3;
-    end else if ((cur_row < ROWS) && (cur_col < COLS)) begin
+    end else if ((cur_row < ALIEN_ROWS) && (cur_col < ALIEN_COLS)) begin
       cell_alive = matrix[cur_row][cur_col].is_alive;
       cell_type  = matrix[cur_row][cur_col].alien_type;
       cell_color = matrix[cur_row][cur_col].color_idx;
@@ -201,4 +194,15 @@ module aliens_logic #(
       cell_color = 2'd0;
     end
   end
+
+  always_comb begin : shoot_lookup
+    if ((shoot_row < 3'(ALIEN_ROWS)) && (shoot_col < 4'(ALIEN_COLS))) begin
+      shoot_alive = matrix[shoot_row][shoot_col].is_alive;
+      shoot_type  = matrix[shoot_row][shoot_col].alien_type;
+    end else begin
+      shoot_alive = 1'b0;
+      shoot_type  = 2'd0;
+    end
+  end
+
 endmodule
