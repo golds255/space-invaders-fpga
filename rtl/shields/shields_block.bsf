@@ -62,15 +62,15 @@ agreement for further details.
 	(port
 		(pt 0 112)
 		(input)
-		(text "load_shield" (rect 0 0 42 12)(font "Arial" ))
-		(text "load_shield" (rect 21 107 63 119)(font "Arial" ))
+		(text "hit_shield" (rect 0 0 35 12)(font "Arial" ))
+		(text "hit_shield" (rect 21 107 56 119)(font "Arial" ))
 		(line (pt 0 112)(pt 16 112)(line_width 1))
 	)
 	(port
 		(pt 0 128)
 		(input)
-		(text "hit_shield" (rect 0 0 35 12)(font "Arial" ))
-		(text "hit_shield" (rect 21 123 56 135)(font "Arial" ))
+		(text "load_shield" (rect 0 0 42 12)(font "Arial" ))
+		(text "load_shield" (rect 21 123 63 135)(font "Arial" ))
 		(line (pt 0 128)(pt 16 128)(line_width 1))
 	)
 	(port
