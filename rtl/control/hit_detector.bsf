@@ -74,6 +74,13 @@ agreement for further details.
 		(line (pt 0 128)(pt 16 128)(line_width 1))
 	)
 	(port
+		(pt 0 144)
+		(input)
+		(text "shieldsDR" (rect 0 0 41 12)(font "Arial" ))
+		(text "shieldsDR" (rect 21 139 62 151)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144)(line_width 1))
+	)
+	(port
 		(pt 208 32)
 		(output)
 		(text "hit_player" (rect 0 0 38 12)(font "Arial" ))
@@ -100,6 +107,13 @@ agreement for further details.
 		(text "hit_a_missile" (rect 0 0 50 12)(font "Arial" ))
 		(text "hit_a_missile" (rect 137 75 187 87)(font "Arial" ))
 		(line (pt 208 80)(pt 192 80)(line_width 1))
+	)
+	(port
+		(pt 208 96)
+		(output)
+		(text "hit_shield" (rect 0 0 35 12)(font "Arial" ))
+		(text "hit_shield" (rect 152 91 187 103)(font "Arial" ))
+		(line (pt 208 96)(pt 192 96)(line_width 1))
 	)
 	(drawing
 		(rectangle (rect 16 16 192 160)(line_width 1))

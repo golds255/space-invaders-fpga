@@ -6,13 +6,15 @@ module hit_detector (
     input  logic p_missileDR,
     input  logic aliensDR,
     input  logic a_missileDR,
+    input logic shieldsDR,
     output logic hit_player,
     output logic hit_p_missile,
     output logic hit_alien,
-    output logic hit_a_missile
+    output logic hit_a_missile,
+    output logic hit_shield
 );
 
-  localparam int NUM_COLLISIONS = 3;
+  localparam int NUM_COLLISIONS = 5;
 
   logic [NUM_COLLISIONS-1:0] raw_hits;
   logic [NUM_COLLISIONS-1:0] hit_flags;
@@ -22,6 +24,8 @@ module hit_detector (
     raw_hits[0] = aliensDR && p_missileDR;
     raw_hits[1] = playerDR && a_missileDR;
     raw_hits[2] = p_missileDR && a_missileDR;
+    raw_hits[3] = shieldsDR && p_missileDR;
+    raw_hits[4] = shieldsDR && a_missileDR;
   end
 
   always_ff @(posedge clk or negedge resetN) begin : hit_latch
@@ -39,7 +43,8 @@ module hit_detector (
 
   assign hit_alien     = hit_pulses[0];
   assign hit_player    = hit_pulses[1];
-  assign hit_p_missile = hit_pulses[0] | hit_pulses[2];
-  assign hit_a_missile = hit_pulses[1] | hit_pulses[2];
+  assign hit_p_missile = hit_pulses[0] | hit_pulses[2] | hit_pulses [3];
+  assign hit_a_missile = hit_pulses[1] | hit_pulses[2] | hit_pulses[4];
+  assign hit_shield = hit_pulses[3] | hit_pulses[4];
 
 endmodule
