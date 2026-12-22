@@ -264,6 +264,23 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to altera_reserved_tdo
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to altera_reserved_tms
 set_global_assignment -name ENABLE_SIGNALTAP OFF
 set_global_assignment -name USE_SIGNALTAP_FILE output_files/stp1.stp
+set_global_assignment -name SEARCH_PATH rtl/input
+set_global_assignment -name SEARCH_PATH rtl/player
+set_global_assignment -name SEARCH_PATH rtl/control
+set_global_assignment -name SEARCH_PATH rtl/vga
+set_global_assignment -name SEARCH_PATH rtl/audio
+set_global_assignment -name SEARCH_PATH rtl/common
+set_global_assignment -name SEARCH_PATH rtl/seg7
+set_global_assignment -name SEARCH_PATH rtl/aliens
+set_global_assignment -name SEARCH_PATH rtl/player_missile
+set_global_assignment -name SEARCH_PATH rtl/aliens_missile
+set_global_assignment -name SEARCH_PATH rtl/shields
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/common/bin_bcd_converter.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/hud/hud_draw.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/common/game_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/common/const_val.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/common/lfsr_16bit.sv
@@ -316,15 +333,4 @@ set_global_assignment -name BDF_FILE rtl/player_missile/PLAYER_MISSILE_BLOCK.bdf
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
-set_global_assignment -name SEARCH_PATH rtl/input
-set_global_assignment -name SEARCH_PATH rtl/player
-set_global_assignment -name SEARCH_PATH rtl/control
-set_global_assignment -name SEARCH_PATH rtl/vga
-set_global_assignment -name SEARCH_PATH rtl/audio
-set_global_assignment -name SEARCH_PATH rtl/common
-set_global_assignment -name SEARCH_PATH rtl/seg7
-set_global_assignment -name SEARCH_PATH rtl/aliens
-set_global_assignment -name SEARCH_PATH rtl/player_missile
-set_global_assignment -name SEARCH_PATH rtl/aliens_missile
-set_global_assignment -name SEARCH_PATH rtl/shields
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
