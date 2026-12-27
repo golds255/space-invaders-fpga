@@ -47,6 +47,12 @@ package game_pkg;
   localparam int          PLAYER_W           = 32;
   localparam int          PLAYER_H           = 16;
 
+  // Player Bounds & Starting Position
+  localparam int          X_MIN              = BORDER_MARGIN;
+  localparam int          X_MAX              = SCREEN_W - BORDER_MARGIN - PLAYER_W;
+  localparam int          INITIAL_X          = (SCREEN_W - PLAYER_W) / 2;
+  localparam int          FIXED_Y            = SCREEN_H - 20 - PLAYER_H;
+
   // Player Missile Dimensions
   localparam int          PLAYER_MISSILE_W   = 2;
   localparam int          PLAYER_MISSILE_H   = 8;
@@ -55,9 +61,9 @@ package game_pkg;
   localparam logic [ 7:0] TRANSPARENT        = 8'hFF;
   localparam logic [ 7:0] COLOR_BLACK        = 8'h00;
   localparam logic [ 7:0] COLOR_WHITE        = 8'hFE;
-  localparam logic [ 7:0] COLOR_MAGENTA      = 8'hE2;  // Squid
-  localparam logic [ 7:0] COLOR_CYAN         = 8'h1F;  // Crab
-  localparam logic [ 7:0] COLOR_YELLOW       = 8'hFC;  // Octopus
+  localparam logic [ 7:0] COLOR_MAGENTA      = 8'hE2;                                // Squid
+  localparam logic [ 7:0] COLOR_CYAN         = 8'h1F;                                // Crab
+  localparam logic [ 7:0] COLOR_YELLOW       = 8'hFC;                                // Octopus
 
   // Score Points
   localparam logic [15:0] SQUID_PTS          = 30;

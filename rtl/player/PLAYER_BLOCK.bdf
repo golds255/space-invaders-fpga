@@ -82,7 +82,7 @@ agreement for further details.
 )
 (pin
 	(input)
-	(rect 384 584 552 600)
+	(rect 384 600 552 616)
 	(text "INPUT" (rect 125 0 161 13)(font "Arial" (font_size 6)))
 	(text "collision " (rect 5 0 61 19)(font "Intel Clear" ))
 	(pt 168 8)
@@ -98,7 +98,7 @@ agreement for further details.
 )
 (pin
 	(input)
-	(rect 384 552 552 568)
+	(rect 384 568 552 584)
 	(text "INPUT" (rect 125 0 161 13)(font "Arial" (font_size 6)))
 	(text "key_left" (rect 5 0 53 19)(font "Intel Clear" ))
 	(pt 168 8)
@@ -114,7 +114,7 @@ agreement for further details.
 )
 (pin
 	(input)
-	(rect 384 568 552 584)
+	(rect 384 584 552 600)
 	(text "INPUT" (rect 125 0 161 13)(font "Arial" (font_size 6)))
 	(text "key_right" (rect 5 0 62 19)(font "Intel Clear" ))
 	(pt 168 8)
@@ -177,6 +177,22 @@ agreement for further details.
 	(text "VCC" (rect 144 7 168 20)(font "Arial" (font_size 6)))
 )
 (pin
+	(input)
+	(rect 384 552 560 568)
+	(text "INPUT" (rect 133 0 169 13)(font "Arial" (font_size 6)))
+	(text "pos_resetN" (rect 5 0 76 19)(font "Intel Clear" ))
+	(pt 176 8)
+	(drawing
+		(line (pt 92 12)(pt 117 12))
+		(line (pt 92 4)(pt 117 4))
+		(line (pt 121 8)(pt 176 8))
+		(line (pt 92 12)(pt 92 4))
+		(line (pt 117 4)(pt 121 8))
+		(line (pt 117 12)(pt 121 8))
+	)
+	(text "VCC" (rect 136 7 160 20)(font "Arial" (font_size 6)))
+)
+(pin
 	(output)
 	(rect 1752 392 1928 408)
 	(text "OUTPUT" (rect 1 0 51 13)(font "Arial" (font_size 6)))
@@ -210,7 +226,7 @@ agreement for further details.
 )
 (pin
 	(output)
-	(rect 1768 552 1971 568)
+	(rect 1752 312 1955 328)
 	(text "OUTPUT" (rect 1 0 51 13)(font "Arial" (font_size 6)))
 	(text "p_topLeftX[10..0]" (rect 90 0 197 15)(font "Arial" ))
 	(pt 0 8)
@@ -226,7 +242,7 @@ agreement for further details.
 )
 (pin
 	(output)
-	(rect 1768 568 1973 584)
+	(rect 1752 328 1957 344)
 	(text "OUTPUT" (rect 1 0 51 13)(font "Arial" (font_size 6)))
 	(text "p_topLeftY[10..0]" (rect 90 0 199 19)(font "Intel Clear" ))
 	(pt 0 8)
@@ -421,23 +437,30 @@ agreement for further details.
 	(port
 		(pt 0 96)
 		(input)
-		(text "key_left" (rect 0 0 48 15)(font "Arial" ))
-		(text "key_left" (rect 21 91 69 106)(font "Arial" ))
+		(text "pos_resetN" (rect 0 0 76 15)(font "Arial" ))
+		(text "pos_resetN" (rect 21 91 97 106)(font "Arial" ))
 		(line (pt 0 96)(pt 16 96))
 	)
 	(port
 		(pt 0 112)
 		(input)
-		(text "key_right" (rect 0 0 57 15)(font "Arial" ))
-		(text "key_right" (rect 21 107 78 122)(font "Arial" ))
+		(text "key_left" (rect 0 0 48 15)(font "Arial" ))
+		(text "key_left" (rect 21 107 69 122)(font "Arial" ))
 		(line (pt 0 112)(pt 16 112))
 	)
 	(port
 		(pt 0 128)
 		(input)
-		(text "collision" (rect 0 0 54 15)(font "Arial" ))
-		(text "collision" (rect 21 123 75 138)(font "Arial" ))
+		(text "key_right" (rect 0 0 57 15)(font "Arial" ))
+		(text "key_right" (rect 21 123 78 138)(font "Arial" ))
 		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "collision" (rect 0 0 54 15)(font "Arial" ))
+		(text "collision" (rect 21 139 75 154)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144))
 	)
 	(port
 		(pt 216 32)
@@ -476,16 +499,16 @@ agreement for further details.
 	(pt 672 528)
 )
 (connector
-	(pt 552 592)
-	(pt 672 592)
-)
-(connector
-	(pt 552 560)
-	(pt 672 560)
+	(pt 552 608)
+	(pt 672 608)
 )
 (connector
 	(pt 552 576)
 	(pt 672 576)
+)
+(connector
+	(pt 552 592)
+	(pt 672 592)
 )
 (connector
 	(text "clk" (rect 1410 384 1427 403)(font "Intel Clear" ))
@@ -540,46 +563,6 @@ agreement for further details.
 	(bus)
 )
 (connector
-	(pt 1016 496)
-	(pt 1016 560)
-	(bus)
-)
-(connector
-	(pt 1016 560)
-	(pt 1768 560)
-	(bus)
-)
-(connector
-	(pt 1000 512)
-	(pt 1000 576)
-	(bus)
-)
-(connector
-	(pt 1000 576)
-	(pt 1768 576)
-	(bus)
-)
-(connector
-	(pt 888 496)
-	(pt 1016 496)
-	(bus)
-)
-(connector
-	(pt 1016 496)
-	(pt 1104 496)
-	(bus)
-)
-(connector
-	(pt 888 512)
-	(pt 1000 512)
-	(bus)
-)
-(connector
-	(pt 1000 512)
-	(pt 1104 512)
-	(bus)
-)
-(connector
 	(text "pixelX[10..0]" (rect 1026 448 1106 467)(font "Intel Clear" ))
 	(pt 1104 464)
 	(pt 1008 464)
@@ -598,6 +581,32 @@ agreement for further details.
 	(pt 568 544)
 	(pt 672 544)
 )
-(junction (pt 1016 496))
-(junction (pt 1000 512))
-(text " " (rect 552 560 555 579)(font "Intel Clear" ))
+(connector
+	(pt 560 560)
+	(pt 672 560)
+)
+(connector
+	(text "p_topLeftY[10..0]" (rect 898 496 1007 515)(font "Intel Clear" ))
+	(pt 888 512)
+	(pt 1104 512)
+	(bus)
+)
+(connector
+	(text "p_topLeftX[10..0]" (rect 898 480 1008 499)(font "Intel Clear" ))
+	(pt 888 496)
+	(pt 1104 496)
+	(bus)
+)
+(connector
+	(text "p_topLeftY[10..0]" (rect 1626 320 1735 339)(font "Intel Clear" ))
+	(pt 1608 336)
+	(pt 1752 336)
+	(bus)
+)
+(connector
+	(text "p_topLeftX[10..0]" (rect 1626 304 1736 323)(font "Intel Clear" ))
+	(pt 1608 320)
+	(pt 1752 320)
+	(bus)
+)
+(text " " (rect 552 576 555 595)(font "Intel Clear" ))

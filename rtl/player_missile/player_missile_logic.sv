@@ -1,9 +1,11 @@
 module player_missile_logic
   import game_pkg::*;
 #(
-    parameter int SPEED_Y   = 8,
-    parameter int Y_MIN     = 24
+    parameter int SPEED_Y = 8,
+    parameter int Y_MIN   = 24
 ) (
+    input logic signed [10:0] p_topLeftX,
+    input logic signed [10:0] p_topLeftY,
     input logic clk,
     input logic resetN,
     input logic startOfFrame,
@@ -11,8 +13,6 @@ module player_missile_logic
     input logic game_active,
     input logic key_fire,
     input logic hit_missile,
-    input logic signed [10:0] p_topLeftX,
-    input logic signed [10:0] p_topLeftY,
     output logic active,
     output logic signed [10:0] topLeftX,
     output logic signed [10:0] topLeftY
