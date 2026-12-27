@@ -20,6 +20,7 @@ legacy/
 *.bak
 *.qar
 *.qarlog
+*.bmp
 c5_pin_model_dump.txt
 VGA_291116.qar
 
