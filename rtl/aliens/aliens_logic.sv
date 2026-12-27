@@ -1,15 +1,16 @@
 module aliens_logic
   import game_pkg::*;
 #(
-    parameter int START_X     = 32,
-    parameter int START_Y     = 48,
-    parameter int STEP_X      = 8,
-    parameter int STEP_Y      = 16,
-    parameter int STEP_PERIOD = 60
+    parameter int START_X = 32,
+    parameter int START_Y = 48,
+    parameter int STEP_X  = 8,
+    parameter int STEP_Y  = 16
 ) (
     input logic clk,
     input logic resetN,
-    input logic startOfFrame,  //short pulse every start of frame 30Hz
+    input logic startOfFrame,
+    input logic game_active,
+    input logic round_resetN,
     input logic [2:0] cur_row,
     input logic [3:0] cur_col,
     input logic [2:0] hit_row,
@@ -17,6 +18,7 @@ module aliens_logic
     input logic hit_alien,
     input logic [2:0] shoot_row,
     input logic [3:0] shoot_col,
+    input logic [7:0] step_period,
     output logic anim_frame,
     output logic all_dead,
     output logic reached_bottom,
@@ -25,7 +27,7 @@ module aliens_logic
     output logic [1:0] cell_color,
     output logic signed [10:0] topLeftX,  // output the top left corner
     output logic signed [10:0] topLeftY,  // can be negative , if the object is partliy outside
-	 output logic shoot_alive,
+    output logic shoot_alive,
     output logic [1:0] shoot_type
 );
 
@@ -77,6 +79,25 @@ module aliens_logic
           endcase
         end
       end
+
+      // ==================================================================
+    end else if (!round_resetN) begin  // TEMPORARY
+      explode_row   <= 3'd0;
+      explode_col   <= 4'd0;
+      explode_timer <= 5'd0;
+
+      // Populate matrix, currently only one level type
+      for (int r = 0; r < ALIEN_ROWS; r++) begin
+        for (int c = 0; c < ALIEN_COLS; c++) begin
+          case (r)
+            0:       matrix[r][c] <= '{is_alive: 1'b1, alien_type: SQUID, color_idx: 2'd0};
+            1, 2:    matrix[r][c] <= '{is_alive: 1'b1, alien_type: CRAB, color_idx: 2'd1};
+            3, 4:    matrix[r][c] <= '{is_alive: 1'b1, alien_type: OCTOPUS, color_idx: 2'd2};
+            default: matrix[r][c] <= '{is_alive: 1'b0, alien_type: SQUID, color_idx: 2'd0};
+          endcase
+        end
+      end
+      // ===============================================================
 
     end else begin
       if (hit_alien && (hit_row < ALIEN_ROWS) && (hit_col < ALIEN_COLS) && matrix[hit_row][hit_col].is_alive) begin
@@ -144,34 +165,45 @@ module aliens_logic
       anim_frame <= 1'b0;
       step_count <= 9'b0;
       curr_state <= ST_STEP;
-    end else if (all_dead || reached_bottom) begin
-      curr_state <= ST_END;
-    end else if (startOfFrame) begin
-      if (step_count < STEP_PERIOD - 1) begin
-        step_count <= step_count + 9'd1;  // Frame Counter
-      end else begin
-        step_count <= 9'd0;
-        anim_frame <= ~anim_frame;
+    end else if (!round_resetN) begin
+      x_pos <= START_X[10:0];
+      y_pos <= START_Y[10:0];
+      dir_right <= 1'b1;
+      anim_frame <= 1'b0;
+      step_count <= 9'b0;
+      curr_state <= ST_STEP;
+    end else begin
+      if (game_active) begin
+        if (all_dead || reached_bottom) begin
+          curr_state <= ST_END;
+        end else if (startOfFrame) begin
+          if (step_count < step_period - 1) begin
+            step_count <= step_count + 9'd1;  // Frame Counter
+          end else begin
+            step_count <= 9'd0;
+            anim_frame <= ~anim_frame;
 
-        case (curr_state)
-          ST_STEP: begin
-            if (hit_edge) begin
-              curr_state <= ST_DROP;  // wait at wall, drop on next beat
-            end else begin
-              x_pos <= dir_right ? (x_pos + STEP_X[10:0]) : (x_pos - STEP_X[10:0]);
-            end
+            case (curr_state)
+              ST_STEP: begin
+                if (hit_edge) begin
+                  curr_state <= ST_DROP;  // wait at wall, drop on next beat
+                end else begin
+                  x_pos <= dir_right ? (x_pos + STEP_X[10:0]) : (x_pos - STEP_X[10:0]);
+                end
+              end
+
+              ST_DROP: begin
+                y_pos <= y_pos + STEP_Y[10:0];
+                dir_right <= ~dir_right;
+                curr_state <= ST_STEP;
+              end
+
+              ST_END: ;  // Frozen until resetN
+
+              default: curr_state <= ST_STEP;
+            endcase
           end
-
-          ST_DROP: begin
-            y_pos <= y_pos + STEP_Y[10:0];
-            dir_right <= ~dir_right;
-            curr_state <= ST_STEP;
-          end
-
-          ST_END: ;  // Frozen until resetN
-
-          default: curr_state <= ST_STEP;
-        endcase
+        end
       end
     end
   end

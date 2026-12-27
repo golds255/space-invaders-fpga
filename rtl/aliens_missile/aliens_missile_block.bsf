@@ -55,8 +55,8 @@ agreement for further details.
 	(port
 		(pt 0 96)
 		(input)
-		(text "round_resetN" (rect 0 0 55 12)(font "Arial" ))
-		(text "round_resetN" (rect 21 91 76 103)(font "Arial" ))
+		(text "missile_resetN" (rect 0 0 59 12)(font "Arial" ))
+		(text "missile_resetN" (rect 21 91 80 103)(font "Arial" ))
 		(line (pt 0 96)(pt 16 96)(line_width 1))
 	)
 	(port

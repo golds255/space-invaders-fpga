@@ -94,7 +94,7 @@ agreement for further details.
 )
 (pin
 	(input)
-	(rect -48 432 120 448)
+	(rect -48 464 120 480)
 	(text "INPUT" (rect 125 0 161 13)(font "Arial" (font_size 6)))
 	(text "key_fire" (rect 5 0 53 19)(font "Intel Clear" ))
 	(pt 168 8)
@@ -110,7 +110,7 @@ agreement for further details.
 )
 (pin
 	(input)
-	(rect -48 448 128 464)
+	(rect -48 480 128 496)
 	(text "INPUT" (rect 133 0 169 13)(font "Arial" (font_size 6)))
 	(text "hit_missile" (rect 5 0 73 19)(font "Intel Clear" ))
 	(pt 176 8)
@@ -158,7 +158,7 @@ agreement for further details.
 )
 (pin
 	(input)
-	(rect -48 480 168 496)
+	(rect -48 512 168 528)
 	(text "INPUT" (rect 173 0 209 13)(font "Arial" (font_size 6)))
 	(text "p_topLeftY[10..0]" (rect 5 0 114 19)(font "Intel Clear" ))
 	(pt 216 8)
@@ -174,7 +174,7 @@ agreement for further details.
 )
 (pin
 	(input)
-	(rect -48 464 168 480)
+	(rect -48 496 168 512)
 	(text "INPUT" (rect 173 0 209 13)(font "Arial" (font_size 6)))
 	(text "p_topLeftX[10..0]" (rect 5 0 115 19)(font "Intel Clear" ))
 	(pt 216 8)
@@ -187,6 +187,38 @@ agreement for further details.
 		(line (pt 157 12)(pt 161 8))
 	)
 	(text "VCC" (rect 176 7 200 20)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect -48 432 144 448)
+	(text "INPUT" (rect 149 0 185 13)(font "Arial" (font_size 6)))
+	(text "missile_resetN" (rect 5 0 98 19)(font "Intel Clear" ))
+	(pt 192 8)
+	(drawing
+		(line (pt 108 12)(pt 133 12))
+		(line (pt 108 4)(pt 133 4))
+		(line (pt 137 8)(pt 192 8))
+		(line (pt 108 12)(pt 108 4))
+		(line (pt 133 4)(pt 137 8))
+		(line (pt 133 12)(pt 137 8))
+	)
+	(text "VCC" (rect 152 7 176 20)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect -48 448 136 464)
+	(text "INPUT" (rect 141 0 177 13)(font "Arial" (font_size 6)))
+	(text "game_active" (rect 5 0 85 19)(font "Intel Clear" ))
+	(pt 184 8)
+	(drawing
+		(line (pt 100 12)(pt 125 12))
+		(line (pt 100 4)(pt 125 4))
+		(line (pt 129 8)(pt 184 8))
+		(line (pt 100 12)(pt 100 4))
+		(line (pt 125 4)(pt 129 8))
+		(line (pt 125 12)(pt 129 8))
+	)
+	(text "VCC" (rect 144 7 168 20)(font "Arial" (font_size 6)))
 )
 (pin
 	(output)
@@ -396,9 +428,9 @@ agreement for further details.
 	(annotation_block (parameter)(rect 728 232 1035 292))
 )
 (symbol
-	(rect 248 360 480 536)
+	(rect 248 360 480 568)
 	(text "player_missile_logic" (rect 5 0 139 15)(font "Arial" ))
-	(text "inst" (rect 8 160 31 175)(font "Arial" ))
+	(text "inst" (rect 8 192 31 207)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -423,30 +455,44 @@ agreement for further details.
 	(port
 		(pt 0 80)
 		(input)
-		(text "key_fire" (rect 0 0 49 15)(font "Arial" ))
-		(text "key_fire" (rect 21 75 70 90)(font "Arial" ))
+		(text "missile_resetN" (rect 0 0 100 15)(font "Arial" ))
+		(text "missile_resetN" (rect 21 75 121 90)(font "Arial" ))
 		(line (pt 0 80)(pt 16 80))
 	)
 	(port
 		(pt 0 96)
 		(input)
-		(text "hit_missile" (rect 0 0 71 15)(font "Arial" ))
-		(text "hit_missile" (rect 21 91 92 106)(font "Arial" ))
+		(text "game_active" (rect 0 0 82 15)(font "Arial" ))
+		(text "game_active" (rect 21 91 103 106)(font "Arial" ))
 		(line (pt 0 96)(pt 16 96))
 	)
 	(port
 		(pt 0 112)
 		(input)
-		(text "p_topLeftX[10..0]" (rect 0 0 107 15)(font "Arial" ))
-		(text "p_topLeftX[10..0]" (rect 21 107 128 122)(font "Arial" ))
-		(line (pt 0 112)(pt 16 112)(line_width 3))
+		(text "key_fire" (rect 0 0 49 15)(font "Arial" ))
+		(text "key_fire" (rect 21 107 70 122)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112))
 	)
 	(port
 		(pt 0 128)
 		(input)
+		(text "hit_missile" (rect 0 0 71 15)(font "Arial" ))
+		(text "hit_missile" (rect 21 123 92 138)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "p_topLeftX[10..0]" (rect 0 0 107 15)(font "Arial" ))
+		(text "p_topLeftX[10..0]" (rect 21 139 128 154)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144)(line_width 3))
+	)
+	(port
+		(pt 0 160)
+		(input)
 		(text "p_topLeftY[10..0]" (rect 0 0 107 15)(font "Arial" ))
-		(text "p_topLeftY[10..0]" (rect 21 123 128 138)(font "Arial" ))
-		(line (pt 0 128)(pt 16 128)(line_width 3))
+		(text "p_topLeftY[10..0]" (rect 21 155 128 170)(font "Arial" ))
+		(line (pt 0 160)(pt 16 160)(line_width 3))
 	)
 	(port
 		(pt 232 32)
@@ -470,21 +516,6 @@ agreement for further details.
 		(line (pt 232 64)(pt 216 64)(line_width 3))
 	)
 	(parameter
-		"MISSILE_W"
-		"missile_width"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"MISSILE_H"
-		"missile_height"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"PLAYER_W"
-		"32"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
 		"SPEED_Y"
 		"4"
 		""
@@ -495,9 +526,9 @@ agreement for further details.
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
-		(rectangle (rect 16 16 216 160))
+		(rectangle (rect 16 16 216 192))
 	)
-	(annotation_block (parameter)(rect 248 224 507 344))
+	(annotation_block (parameter)(rect 248 280 446 340))
 )
 (connector
 	(pt 120 392)
@@ -512,12 +543,12 @@ agreement for further details.
 	(pt 248 424)
 )
 (connector
-	(pt 120 440)
-	(pt 248 440)
+	(pt 120 472)
+	(pt 248 472)
 )
 (connector
-	(pt 128 456)
-	(pt 248 456)
+	(pt 128 488)
+	(pt 248 488)
 )
 (connector
 	(text "clk" (rect 650 328 667 347)(font "Intel Clear" ))
@@ -582,13 +613,13 @@ agreement for further details.
 	(bus)
 )
 (connector
-	(pt 168 472)
-	(pt 248 472)
+	(pt 168 504)
+	(pt 248 504)
 	(bus)
 )
 (connector
-	(pt 168 488)
-	(pt 248 488)
+	(pt 168 520)
+	(pt 248 520)
 	(bus)
 )
 (connector
@@ -620,4 +651,12 @@ agreement for further details.
 	(text "active" (rect 1346 440 1382 459)(font "Intel Clear" ))
 	(pt 1336 456)
 	(pt 1408 456)
+)
+(connector
+	(pt 144 440)
+	(pt 248 440)
+)
+(connector
+	(pt 136 456)
+	(pt 248 456)
 )

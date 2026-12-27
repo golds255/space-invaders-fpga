@@ -1,11 +1,12 @@
-module player_logic #(
-    parameter int OBJECT_WIDTH = 16,
-    parameter int OBJECT_HEIGHT = 8,
+module player_logic
+  import game_pkg::*;
+#(
     parameter int MOVE_SPEED = 3
 ) (
     input logic clk,
     input logic resetN,
     input logic startOfFrame,  //short pulse every start of frame 30Hz 
+    input logic game_active,
     input logic key_left,
     input logic key_right,
     input logic collision,  // Collision of rockets with player
@@ -13,15 +14,13 @@ module player_logic #(
     output logic signed [10:0] topLeftY  // can be negative , if the object is partliy outside 
 );
 
-  import game_pkg::*;
-
   // Boundry limits
-  localparam int X_MIN     = BORDER_MARGIN;                            // Left margin
-  localparam int X_MAX     = SCREEN_W - BORDER_MARGIN - OBJECT_WIDTH;  // Right margin
+  localparam int X_MIN     = BORDER_MARGIN;                        // Left margin
+  localparam int X_MAX     = SCREEN_W - BORDER_MARGIN - PLAYER_W;  // Right margin
 
   // Starting position
-  localparam int INITIAL_X = (SCREEN_W - OBJECT_WIDTH) / 2;
-  localparam int FIXED_Y   = SCREEN_H - 40 - OBJECT_HEIGHT;
+  localparam int INITIAL_X = (SCREEN_W - PLAYER_W) / 2;
+  localparam int FIXED_Y   = SCREEN_H - 40 - PLAYER_H;
 
   logic signed [10:0] x_pos;
 
@@ -31,13 +30,15 @@ module player_logic #(
   always_ff @(posedge clk or negedge resetN) begin
     if (!resetN) begin
       x_pos <= INITIAL_X[10:0];
-    end else if (startOfFrame) begin
-      if (key_left && !key_right) begin
-        if (x_pos > (X_MIN + MOVE_SPEED)) x_pos <= x_pos - MOVE_SPEED[10:0];
-        else x_pos <= X_MIN[10:0];
-      end else if (!key_left && key_right) begin
-        if (x_pos < (X_MAX - MOVE_SPEED)) x_pos <= x_pos + MOVE_SPEED[10:0];
-        else x_pos <= X_MAX[10:0];
+    end else if (game_active) begin
+      if (startOfFrame) begin
+        if (key_left && !key_right) begin
+          if (x_pos > (X_MIN + MOVE_SPEED)) x_pos <= x_pos - MOVE_SPEED[10:0];
+          else x_pos <= X_MIN[10:0];
+        end else if (!key_left && key_right) begin
+          if (x_pos < (X_MAX - MOVE_SPEED)) x_pos <= x_pos + MOVE_SPEED[10:0];
+          else x_pos <= X_MAX[10:0];
+        end
       end
     end
   end

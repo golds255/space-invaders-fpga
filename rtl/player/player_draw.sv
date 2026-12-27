@@ -1,5 +1,6 @@
-
-module player_draw (
+module player_draw
+  import game_pkg::*;
+(
     input logic clk,
     input logic resetN,
     input logic [10:0] offsetX,  // offset from top left corner
@@ -9,7 +10,6 @@ module player_draw (
     output logic [7:0] RGBout
 );
 
-  import game_pkg::*;
 
   // this is the divider used to access the right pixel
   localparam int OBJECT_NUMBER_OF_Y_BITS = 4;  // 2^4 = 16

@@ -62,23 +62,30 @@ agreement for further details.
 	(port
 		(pt 0 112)
 		(input)
-		(text "key_left" (rect 0 0 56 20)(font "Intel Clear" (font_size 8)))
-		(text "key_left" (rect 21 107 77 127)(font "Intel Clear" (font_size 8)))
+		(text "game_active" (rect 0 0 87 20)(font "Intel Clear" (font_size 8)))
+		(text "game_active" (rect 21 107 108 127)(font "Intel Clear" (font_size 8)))
 		(line (pt 0 112)(pt 16 112))
 	)
 	(port
 		(pt 0 128)
 		(input)
-		(text "key_right" (rect 0 0 66 20)(font "Intel Clear" (font_size 8)))
-		(text "key_right" (rect 21 123 87 143)(font "Intel Clear" (font_size 8)))
+		(text "key_left" (rect 0 0 56 20)(font "Intel Clear" (font_size 8)))
+		(text "key_left" (rect 21 123 77 143)(font "Intel Clear" (font_size 8)))
 		(line (pt 0 128)(pt 16 128))
 	)
 	(port
 		(pt 0 144)
 		(input)
-		(text "collision " (rect 0 0 62 20)(font "Intel Clear" (font_size 8)))
-		(text "collision " (rect 21 139 83 159)(font "Intel Clear" (font_size 8)))
+		(text "key_right" (rect 0 0 66 20)(font "Intel Clear" (font_size 8)))
+		(text "key_right" (rect 21 139 87 159)(font "Intel Clear" (font_size 8)))
 		(line (pt 0 144)(pt 16 144))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "collision " (rect 0 0 62 20)(font "Intel Clear" (font_size 8)))
+		(text "collision " (rect 21 155 83 175)(font "Intel Clear" (font_size 8)))
+		(line (pt 0 160)(pt 16 160))
 	)
 	(port
 		(pt 272 32)
@@ -108,11 +115,6 @@ agreement for further details.
 		(text "p_topLeftY[10..0]" (rect 128 75 251 95)(font "Intel Clear" (font_size 8)))
 		(line (pt 272 80)(pt 256 80)(line_width 3))
 	)
-	(parameter
-		"border_margin"
-		"32"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"move_speed"
 		"3"

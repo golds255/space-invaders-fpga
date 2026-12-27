@@ -1,4 +1,6 @@
-module player_missile_draw #(
+module player_missile_draw
+  import game_pkg::*;
+#(
     parameter logic [7:0] MISSILE_COLOR = 8'hFE
 ) (
     input logic clk,
@@ -10,8 +12,6 @@ module player_missile_draw #(
     output logic drawingRequest,
     output logic [7:0] RGBout
 );
-
-  import game_pkg::*;
 
   logic valid_d;
 

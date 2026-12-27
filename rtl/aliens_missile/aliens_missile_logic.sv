@@ -7,7 +7,7 @@ module aliens_missile_logic
     input logic resetN,
     input logic startOfFrame,
     input logic game_active,
-    input logic round_resetN,  // Sync reset between waves (clears missiles, reloads fire_cooldown)
+    input logic missile_resetN,
     input logic all_dead,
     input logic [7:0] fire_cooldown,
     input logic [15:0] rand_in,
@@ -76,7 +76,7 @@ module aliens_missile_logic
       scan_row       <= '0;
       scan_col       <= '0;
       missiles       <= '0;
-    end else if (!round_resetN) begin
+    end else if (!missile_resetN) begin
       scanning       <= 1'b0;
       cooldown_timer <= {1'b0, fire_cooldown};
       scan_row       <= '0;

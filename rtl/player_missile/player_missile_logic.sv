@@ -1,13 +1,14 @@
-module player_missile_logic #(
-    parameter int MISSILE_W = 2,
-    parameter int MISSILE_H = 8,
-    parameter int PLAYER_W  = 32,
+module player_missile_logic
+  import game_pkg::*;
+#(
     parameter int SPEED_Y   = 8,
-    parameter int Y_MIN     = 32
+    parameter int Y_MIN     = 24
 ) (
     input logic clk,
     input logic resetN,
     input logic startOfFrame,
+    input logic missile_resetN,
+    input logic game_active,
     input logic key_fire,
     input logic hit_missile,
     input logic signed [10:0] p_topLeftX,
@@ -23,8 +24,8 @@ module player_missile_logic #(
   } missile_sm_t;
 
   logic signed [10:0] spawn_x, spawn_y;
-  assign spawn_x = p_topLeftX + ((PLAYER_W - MISSILE_W) / 2) - 1;
-  assign spawn_y = p_topLeftY - MISSILE_H;
+  assign spawn_x = p_topLeftX + ((PLAYER_W - PLAYER_MISSILE_W) / 2) - 1;
+  assign spawn_y = p_topLeftY - PLAYER_MISSILE_H;
 
   missile_sm_t curr_state;
   logic key_fire_d, fire_pulse, reached_top;
@@ -36,7 +37,10 @@ module player_missile_logic #(
       y_pos <= 11'd0;
       key_fire_d <= 1'b0;
       curr_state <= ST_IDLE;
-    end else begin
+    end else if (!missile_resetN) begin
+      key_fire_d <= 1'b0;
+      curr_state <= ST_IDLE;
+    end else if (game_active) begin
       key_fire_d <= key_fire;  // Fire detection (delayed)
 
       case (curr_state)
