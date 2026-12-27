@@ -28,7 +28,8 @@ module aliens_logic
     output logic signed [10:0] topLeftX,  // output the top left corner
     output logic signed [10:0] topLeftY,  // can be negative , if the object is partliy outside
     output logic shoot_alive,
-    output logic [1:0] shoot_type
+    output logic [1:0] shoot_type,
+    output logic [1:0] hit_alien_type
 );
 
   localparam logic [4:0] EXPLODE_FRAMES = 5'd15;
@@ -234,6 +235,14 @@ module aliens_logic
     end else begin
       shoot_alive = 1'b0;
       shoot_type  = 2'd0;
+    end
+  end
+
+  always_comb begin : hit_lookup
+    if ((hit_row < 3'(ALIEN_ROWS)) && (hit_col < 4'(ALIEN_COLS)) && matrix[hit_row][hit_col].is_alive) begin
+      hit_alien_type = matrix[hit_row][hit_col].alien_type;
+    end else begin
+      hit_alien_type = EXPLODE;
     end
   end
 
