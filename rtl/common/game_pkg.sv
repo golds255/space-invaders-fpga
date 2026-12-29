@@ -57,6 +57,16 @@ package game_pkg;
   localparam int          PLAYER_MISSILE_W   = 2;
   localparam int          PLAYER_MISSILE_H   = 8;
 
+  // Shield Capacity & Dimensions
+  localparam int          SHIELD_MAX_SHIELDS_BITS = 3;                               // Up to 8 shields
+  localparam int          SHIELD_MAX_SHIELDS      = 1 << SHIELD_MAX_SHIELDS_BITS;    // 8
+  localparam int          SHIELD_MAX_HP_BITS      = 3;                               // Up to 7 HP per tile
+  localparam int          SHIELD_X_SECTIONS_BITS  = 3;                               // 8 cols per shield
+  localparam int          SHIELD_Y_SECTIONS_BITS  = 2;                               // 4 rows per shield
+  localparam int          SHIELD_COLS             = 1 << SHIELD_X_SECTIONS_BITS;     // 8
+  localparam int          SHIELD_ROWS             = 1 << SHIELD_Y_SECTIONS_BITS;     // 4
+  localparam int          SHIELD_MASK_SIZE        = SHIELD_COLS * SHIELD_ROWS;       // 32 bits
+
   // Video & Color Palette
   localparam logic [ 7:0] TRANSPARENT        = 8'hFF;
   localparam logic [ 7:0] COLOR_BLACK        = 8'h00;

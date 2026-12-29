@@ -1,5 +1,5 @@
 module game_controller
-  import game_pkg::*;
+  import game_pkg::*, shields_lib::*;
 #(
     parameter logic       ENDLESS_MODE    = 1'b0,
     parameter logic [6:0] RESPAWN_TIMER   = 7'd75,
@@ -26,9 +26,15 @@ module game_controller
     output logic [7:0] step_period,
     output logic missile_resetN,  // Active-low reset for missiles (new wave + player hit)
     output logic [15:0] score,
-    output logic [2:0] lives
+    output logic [2:0] lives,
+    //shields load
+    output logic shield_load,
+    output logic [2:0] shield_idx,
+    output logic signed [10:0] shield_load_x,
+    output logic signed [10:0] shield_load_y,
+    output logic [2:0] shield_load_hp,
+    output logic [31:0] shield_shape_mask
 );
-
   // ======================================================================
   // Local Parameters
   // ======================================================================
@@ -187,6 +193,32 @@ module game_controller
       fire_cooldown <= (next_fc < MIN_FIRE_CD) ? MIN_FIRE_CD : next_fc;
       step_period   <= (next_sp < MIN_STEP_PERIOD) ? MIN_STEP_PERIOD : next_sp;
     end
+  end
+
+  // Shield Loading
+  logic shield_loading;
+  shield_cfg_t cur_shield;
+
+  always_ff @(posedge clk or negedge resetN) begin : shield_load_pipe
+    if (!resetN) begin
+      shield_loading <= '0;
+      shield_idx <= '0;
+    end else if (!round_resetN) begin
+      shield_loading <= 1'b1;
+      shield_idx <= '0;
+    end else if (shield_loading) begin
+      if (shield_idx == 3'd7) shield_loading <= '0;
+      else shield_idx <= shield_idx + 3'd1;
+    end
+  end
+
+  always_comb begin : shield_setup
+    cur_shield = get_shield_cfg(round_num, shield_idx);
+    shield_load = shield_loading;
+    shield_load_x = cur_shield.x;
+    shield_load_y = cur_shield.y;
+    shield_load_hp = cur_shield.hp;
+    shield_shape_mask = cur_shield.mask;
   end
 
 endmodule

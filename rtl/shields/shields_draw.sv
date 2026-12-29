@@ -1,8 +1,7 @@
-module shields_draw #(
-    parameter int X_SECTIONS_BITS = 2,
-    parameter int Y_SECTIONS_BITS = 2,
-    parameter int MAX_HP_BITS = 2,
-    parameter int TILE_SIZE_BITS = 3
+module shields_draw
+  import game_pkg::*;
+#(
+    parameter int TILE_SIZE_BITS = 4  // >= 3; 3 = 8x8 px tiles, 4 = 16x16 px tiles (2x scale)
 )(
     input logic clk,
     input logic resetN,
@@ -11,76 +10,126 @@ module shields_draw #(
     input logic [10:0] offsetY,
     input logic in_bounds,
     //from shields logic
-    input logic [MAX_HP_BITS-1:0] shield_hp,
-    input logic [MAX_HP_BITS-1:0] max_hp,
+    input logic [SHIELD_MAX_HP_BITS-1:0] shield_hp,
+    input logic [SHIELD_MAX_HP_BITS-1:0] max_hp,
     //to shields logic
-    output logic [X_SECTIONS_BITS-1:0] cur_col,
-    output logic [Y_SECTIONS_BITS-1:0] cur_row,
-    output logic [X_SECTIONS_BITS-1:0] hit_col,
-    output logic [Y_SECTIONS_BITS-1:0] hit_row,
+    output logic [SHIELD_X_SECTIONS_BITS-1:0] cur_col,
+    output logic [SHIELD_Y_SECTIONS_BITS-1:0] cur_row,
+    output logic [SHIELD_X_SECTIONS_BITS-1:0] hit_col,
+    output logic [SHIELD_Y_SECTIONS_BITS-1:0] hit_row,
     output logic hit_active,
     //to video
     output logic drawingRequest,
     output logic [7:0] RGBout
 );
 
-localparam logic [7:0] TRANSPARENT = 8'hFF;
-
 logic [5:0] rom_addr;
 logic [7:0] rom_px;
-logic [7:0] shield_100_px, shield_66_px, shield_33_px;
+logic [7:0] shield_7_px, shield_6_px, shield_5_px, shield_4_px, shield_3_px, shield_2_px, shield_1_px;
 logic valid_d;
-logic [Y_SECTIONS_BITS-1:0] row_d1;
-logic [X_SECTIONS_BITS-1:0] col_d1;
-logic [Y_SECTIONS_BITS-1:0] row_d2;
-logic [X_SECTIONS_BITS-1:0] col_d2;
-logic [MAX_HP_BITS-1:0] hp_d;
-logic [MAX_HP_BITS+1:0] hp3, max1, max2;
+logic [SHIELD_Y_SECTIONS_BITS-1:0] row_d1;
+logic [SHIELD_X_SECTIONS_BITS-1:0] col_d1;
+logic [SHIELD_Y_SECTIONS_BITS-1:0] row_d2;
+logic [SHIELD_X_SECTIONS_BITS-1:0] col_d2;
+logic [SHIELD_MAX_HP_BITS-1:0] hp_d;
+logic [SHIELD_MAX_HP_BITS+2:0] hp7, max6, max5, max4, max3, max2, max1;
 
-assign cur_col = offsetX[TILE_SIZE_BITS +: X_SECTIONS_BITS];
-assign cur_row = offsetY[TILE_SIZE_BITS +: Y_SECTIONS_BITS];
+assign cur_col = offsetX[TILE_SIZE_BITS +: SHIELD_X_SECTIONS_BITS];
+assign cur_row = offsetY[TILE_SIZE_BITS +: SHIELD_Y_SECTIONS_BITS];
 assign rom_addr = {offsetY[TILE_SIZE_BITS-1 -: 3], offsetX[TILE_SIZE_BITS-1 -: 3]};
 
 sprite_rom #(
     .ADDR_WIDTH(6),
     .NUMWORDS(64),
-    .MIF_FILE("rtl/shields/shield_100.mif")
-) u_shield_100 (
+    .MIF_FILE("rtl/shields/shield_7.mif")
+) u_shield_7 (
     .clk(clk),
     .address(rom_addr),
-    .q(shield_100_px)
+    .q(shield_7_px)
 );
 
 sprite_rom #(
     .ADDR_WIDTH(6),
     .NUMWORDS(64),
-    .MIF_FILE("rtl/shields/shield_66.mif")
-) u_shield_66 (
+    .MIF_FILE("rtl/shields/shield_6.mif")
+) u_shield_6 (
     .clk(clk),
     .address(rom_addr),
-    .q(shield_66_px)
+    .q(shield_6_px)
 );
 
 sprite_rom #(
     .ADDR_WIDTH(6),
     .NUMWORDS(64),
-    .MIF_FILE("rtl/shields/shield_33.mif")
-) u_shield_33 (
+    .MIF_FILE("rtl/shields/shield_5.mif")
+) u_shield_5 (
     .clk(clk),
     .address(rom_addr),
-    .q(shield_33_px)
+    .q(shield_5_px)
+);
+
+sprite_rom #(
+    .ADDR_WIDTH(6),
+    .NUMWORDS(64),
+    .MIF_FILE("rtl/shields/shield_4.mif")
+) u_shield_4 (
+    .clk(clk),
+    .address(rom_addr),
+    .q(shield_4_px)
+);
+
+sprite_rom #(
+    .ADDR_WIDTH(6),
+    .NUMWORDS(64),
+    .MIF_FILE("rtl/shields/shield_3.mif")
+) u_shield_3 (
+    .clk(clk),
+    .address(rom_addr),
+    .q(shield_3_px)
+);
+
+sprite_rom #(
+    .ADDR_WIDTH(6),
+    .NUMWORDS(64),
+    .MIF_FILE("rtl/shields/shield_2.mif")
+) u_shield_2 (
+    .clk(clk),
+    .address(rom_addr),
+    .q(shield_2_px)
+);
+
+sprite_rom #(
+    .ADDR_WIDTH(6),
+    .NUMWORDS(64),
+    .MIF_FILE("rtl/shields/shield_1.mif")
+) u_shield_1 (
+    .clk(clk),
+    .address(rom_addr),
+    .q(shield_1_px)
 );
 
 always_comb begin : sprite_mux
-    hp3 = {2'b00, hp_d} + {1'b0, hp_d, 1'b0};
-    max1 = {2'b00, max_hp};
-    max2 = {1'b0, max_hp, 1'b0};
-    if (hp3 > max2)
-        rom_px = shield_100_px;
-    else if (hp3 > max1)
-        rom_px = shield_66_px;
+    hp7 = {hp_d ,3'b000} - {3'b000, hp_d};
+    max6 = {max_hp, 3'b000} - {2'b00, max_hp, 1'b0};
+    max5 = {1'b0, max_hp, 2'b00} + {3'b000, max_hp};
+    max4 = {1'b0, max_hp, 2'b00};
+    max3 = {1'b0, max_hp, 2'b00} - {3'b000, max_hp};
+    max2 = {2'b00, max_hp, 1'b0};
+    max1 = {3'b000, max_hp};
+    if (hp7 > max6)
+        rom_px = shield_7_px;
+    else if (hp7 > max5)
+        rom_px = shield_6_px;
+    else if (hp7 > max4)
+        rom_px = shield_5_px;
+    else if (hp7 > max3)
+        rom_px = shield_4_px;
+    else if (hp7 > max2)
+        rom_px = shield_3_px;
+    else if (hp7 > max1)
+        rom_px = shield_2_px;
     else if (hp_d > '0)
-        rom_px = shield_33_px;
+        rom_px = shield_1_px;
     else
         rom_px = TRANSPARENT;
 end

@@ -69,8 +69,8 @@ agreement for further details.
 	(port
 		(pt 208 96)
 		(output)
-		(text "load_hp[1..0]" (rect 0 0 49 12)(font "Arial" ))
-		(text "load_hp[1..0]" (rect 138 91 187 103)(font "Arial" ))
+		(text "load_hp[2..0]" (rect 0 0 50 12)(font "Arial" ))
+		(text "load_hp[2..0]" (rect 137 91 187 103)(font "Arial" ))
 		(line (pt 208 96)(pt 192 96)(line_width 3))
 	)
 	(port

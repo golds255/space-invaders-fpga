@@ -1,10 +1,7 @@
-module shields_block #(
-    parameter int MAX_SHIELDS_BITS = 2,
-    parameter int MAX_HP_BITS = 2,
-    parameter int X_SECTIONS_BITS = 2,
-    parameter int Y_SECTIONS_BITS = 2,
-    parameter int TILE_SIZE_BITS = 3,
-    parameter int MASK_SIZE = 1 << (X_SECTIONS_BITS + Y_SECTIONS_BITS)
+module shields_block
+  import game_pkg::*;
+#(
+    parameter int TILE_SIZE_BITS = 4  // >= 3; 3 = 8x8 px tiles, 4 = 16x16 px tiles (2x scale)
 )(
     input logic clk,
     input logic resetN,
@@ -13,30 +10,24 @@ module shields_block #(
     input logic signed [10:0] pixelY,
     input logic hit_shield,
     input logic load_shield,
-    input logic [MAX_SHIELDS_BITS-1:0] load_idx,
+    input logic [2:0] load_idx,     // SHIELD_MAX_SHIELDS_BITS = 3 (plain literal for Quartus .bsf)
     input logic signed [10:0] load_x,
     input logic signed [10:0] load_y,
-    input logic [MAX_HP_BITS-1:0] load_hp,
-    input logic [MASK_SIZE-1:0] shape_mask,
+    input logic [2:0] load_hp,      // SHIELD_MAX_HP_BITS = 3 (plain literal for Quartus .bsf)
+    input logic [31:0] shape_mask,  // SHIELD_MASK_SIZE = 32 (plain literal for Quartus .bsf)
     output logic shieldsDR,
     output logic [7:0] shieldsRGB
 );
 
-localparam int MAX_SHIELDS = 1 << MAX_SHIELDS_BITS;
-localparam logic [7:0] TRANSPARENT = 8'hFF;
-
-logic [MAX_SHIELDS-1:0] unit_load, unit_dr;
-logic [7:0] unit_rgb [MAX_SHIELDS];
+logic [SHIELD_MAX_SHIELDS-1:0] unit_load, unit_dr;
+logic [7:0] unit_rgb [SHIELD_MAX_SHIELDS];
 
 genvar i;
 generate
-    for (i = 0; i < MAX_SHIELDS; i++) begin : gen_shields
-        assign unit_load[i] = load_shield && (load_idx == i);
+    for (i = 0; i < SHIELD_MAX_SHIELDS; i++) begin : gen_shields
+        assign unit_load[i] = load_shield && (load_idx == i[SHIELD_MAX_SHIELDS_BITS-1:0]);
 
         shield_unit #(
-            .MAX_HP_BITS(MAX_HP_BITS),
-            .X_SECTIONS_BITS(X_SECTIONS_BITS),
-            .Y_SECTIONS_BITS(Y_SECTIONS_BITS),
             .TILE_SIZE_BITS(TILE_SIZE_BITS)
         ) u_shield (
             .clk(clk),
@@ -58,7 +49,7 @@ always_comb begin : shield_mux
     shieldsDR = 1'b0;
     shieldsRGB = TRANSPARENT;
 
-    for (int j = 0; j < MAX_SHIELDS; j++) begin
+    for (int j = 0; j < SHIELD_MAX_SHIELDS; j++) begin
         if (unit_dr[j] == 1'b1) begin
             shieldsDR = 1'b1;
             shieldsRGB = unit_rgb[j];

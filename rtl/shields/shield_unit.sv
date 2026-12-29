@@ -1,43 +1,38 @@
-module shield_unit #(
-    parameter int MAX_HP_BITS = 2,
-    parameter int X_SECTIONS_BITS = 2,
-    parameter int Y_SECTIONS_BITS = 2,
-    parameter int TILE_SIZE_BITS = 3
+module shield_unit
+  import game_pkg::*;
+#(
+    parameter int TILE_SIZE_BITS = 4  // >= 3; 3 = 8x8 px tiles, 4 = 16x16 px tiles (2x scale)
 )(
  input logic clk,
  input logic resetN,
- //from shields logic
+ //from shields_block
  input logic startOfFrame,
  input logic hit_shield,
  input logic load_shield,
- input logic [MAX_HP_BITS-1:0] load_hp,
- input logic [(1<<(X_SECTIONS_BITS + Y_SECTIONS_BITS))-1:0] shape_mask,
+ input logic [SHIELD_MAX_HP_BITS-1:0] load_hp,
+ input logic [SHIELD_MASK_SIZE-1:0] shape_mask,
  input logic signed [10:0] load_x,
  input logic signed [10:0] load_y,
- //from bounding box
+ //from VGA
  input logic signed [10:0]  pixelX,
  input logic signed [10:0]  pixelY,
- //to shields draw
+ //to shields_block
  output logic drawingRequest,
  output logic [7:0] RGBout
 );
 
-localparam int WIDTH_X = 1 << (X_SECTIONS_BITS + TILE_SIZE_BITS);
-localparam int HEIGHT_Y = 1 << (Y_SECTIONS_BITS + TILE_SIZE_BITS);
+localparam int WIDTH_X = 1 << (SHIELD_X_SECTIONS_BITS + TILE_SIZE_BITS);
+localparam int HEIGHT_Y = 1 << (SHIELD_Y_SECTIONS_BITS + TILE_SIZE_BITS);
 
 logic signed [10:0]topLeftX, topLeftY;
 logic [10:0] offsetX, offsetY;
 logic in_bounds;
-logic [MAX_HP_BITS-1:0] shield_hp, max_hp;
-logic [X_SECTIONS_BITS-1:0] cur_col, hit_col;
-logic [Y_SECTIONS_BITS-1:0] cur_row, hit_row;
+logic [SHIELD_MAX_HP_BITS-1:0] shield_hp, max_hp;
+logic [SHIELD_X_SECTIONS_BITS-1:0] cur_col, hit_col;
+logic [SHIELD_Y_SECTIONS_BITS-1:0] cur_row, hit_row;
 logic hit_active;
 
-shields_logic #(
-    .MAX_HP_BITS(MAX_HP_BITS),
-    .X_SECTIONS_BITS(X_SECTIONS_BITS),
-    .Y_SECTIONS_BITS(Y_SECTIONS_BITS)
-)u_logic(
+shields_logic u_logic(
     .clk(clk),
     .resetN(resetN),
     .startOfFrame(startOfFrame),
@@ -53,10 +48,7 @@ shields_logic #(
 );
 
 shields_draw #(
-    .MAX_HP_BITS(MAX_HP_BITS),
-    .TILE_SIZE_BITS(TILE_SIZE_BITS),
-    .X_SECTIONS_BITS(X_SECTIONS_BITS),
-    .Y_SECTIONS_BITS(Y_SECTIONS_BITS)
+    .TILE_SIZE_BITS(TILE_SIZE_BITS)
 )u_draw(
     .clk(clk),
     .resetN(resetN),
